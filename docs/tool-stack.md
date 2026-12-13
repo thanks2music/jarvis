@@ -35,7 +35,7 @@ AI エージェントとの開発で採用している駆動開発の手法。**
 |---|---|---|
 | **Claude in Chrome（GA）** | 全有料プランで一般提供。**各操作の承認なしに自律でクリック・入力・フォーム記入**し、安全性分類器が実行前に検証する。prompt injection 対策も強化された | `~/.claude/work-style.md` のブラウザ確認フォールバックチェーン（Playwright MCP → chrome-devtools MCP → browser-use MCP）の**代替候補**。ただし現行チェーンはコンソールエラー検証・トークン消費で選定した経緯があるため、置き換えるなら同じ観点での比較が必要 |
 | **GitLab MR バッジ**（v2.1.234〜） | GitLab remote があり `glab` CLI が `glab auth login` 済みのリポジトリで、**footer と statusline に draft / open / mergeable で色分けした `MR !N` を表示**する | 既存の「GitLab の一級サポート（v2.1.232 / 233、`--worktree` と `claude agents` view）」に続く追加。GitLab を使うリポジトリでのみ効く |
-| **Desktop の Computer use**（research preview） | Claude が実際のデスクトップでアプリを開き画面を操作する。**Pro / Max / Ultra 限定（Team / Enterprise は不可）・既定 off・macOS は 14 以上**（2026-11-01 更新。旧記述は「Pro / Max 限定」）。詳細は [claude-desktop.md](claude-desktop.md) | ブラウザ以外の GUI 操作が必要な場面の選択肢。**sandboxed Bash とは信頼境界が異なる**点に注意 |
+| **Desktop の Computer use**（research preview） | Claude が実際のデスクトップでアプリを開き画面を操作する。**Pro / Max / Ultra 限定（Team / Enterprise は不可）・既定 off・macOS は 14 以上**（2026-11-01 更新。旧記述は「Pro / Max 限定」）。詳細は公式の [デスクトップアプリ（日本語版）](https://code.claude.com/docs/ja/desktop#let-claude-use-your-computer) | ブラウザ以外の GUI 操作が必要な場面の選択肢。**sandboxed Bash とは信頼境界が異なる**点に注意 |
 | **`/design`**（導入は v2.1.234 で当時は research preview。現行の要件は v2.1.265+・artifacts が使えるセッション・Design テンプレートが有効なアカウント。2026-10-11 更新） | Claude Design の artboard ワークフローを CLI / Desktop に持ち込むバンドルスキル。詳細は [design-workflow.md](design-workflow.md) | 既存の `claude_design` MCP / `design` skill と同一基盤 |
 
 出典: [Claude in Chrome is generally available](https://claude.com/blog/claude-in-chrome-generally-available) / [whats-new week 34](https://code.claude.com/docs/en/whats-new/2026-w34) / [Claude Desktop](https://code.claude.com/docs/en/desktop)
@@ -85,7 +85,7 @@ AI エージェントとの開発で採用している駆動開発の手法。**
 
 ### claude.ai コネクタ
 
-claude.ai で接続したコネクタは ClaudeCode にも自動で現れる（[MCP サーバーの追加方法ガイド](mcp-setup.md#claudeai-の-connectors-と-custom-connector)）。Gmail / Google Calendar / Google Drive / Notion / [Vercel](https://vercel.com/docs/mcp/vercel-mcp) / Claude Docs を接続している。
+claude.ai で接続したコネクタは ClaudeCode にも自動で現れる（公式の [MCP（日本語版）の「claude.ai から MCP サーバーを使用する」](https://code.claude.com/docs/ja/mcp#use-mcp-servers-from-claude-ai)）。Gmail / Google Calendar / Google Drive / Notion / [Vercel](https://vercel.com/docs/mcp/vercel-mcp) / Claude Docs を接続している。
 
 ### プロジェクト単位（local scope）
 
@@ -97,7 +97,7 @@ claude.ai で接続したコネクタは ClaudeCode にも自動で現れる（[
 
 ## Skills
 
-常用しているスキル。直近 60 日のセッション履歴で利用回数が多かったものから、業務固有のものを除いて載せる（2026-10-30 集計）。個人スキル（Personal）の実体は avengers リポジトリ（private）で管理し、`~/.claude/skills/` へ symlink している。スキルの仕組みは [Skills ガイド](skills.md) を参照。
+常用しているスキル。直近 60 日のセッション履歴で利用回数が多かったものから、業務固有のものを除いて載せる（2026-10-30 集計）。個人スキル（Personal）の実体は avengers リポジトリ（private）で管理し、`~/.claude/skills/` へ symlink している。スキルの仕組みは公式の [Skills（日本語版）](https://code.claude.com/docs/ja/skills) を参照。
 
 | スキル | スコープ | 用途 |
 |--------|---------|------|
@@ -113,4 +113,4 @@ claude.ai で接続したコネクタは ClaudeCode にも自動で現れる（[
 | `git-commit` | Personal | emoji + 種別付きのメッセージでコミットする（明示起動のみ） |
 | `revolution` | Plugin | Revolution プロジェクトのタスク管理と情報収集 |
 | `diagram-maker` | Plugin | draw.io の図を生成し、自己検証まで行う |
-| `claude-docs-sync` | Project | 公式 ClaudeCode docs の鮮度同期（本リポジトリ専用） |
+| `claude-whats-new` | Personal | 公式 ClaudeCode docs の更新を週次の学習ダイジェストにまとめ、本リポジトリの判断系 docs への更新を提案する（承認したものだけ反映）。2026-12 に Project スコープの `claude-docs-sync` から置き換えた |

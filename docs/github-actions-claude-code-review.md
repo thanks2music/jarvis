@@ -8,7 +8,7 @@ GitHub Actions に `anthropics/claude-code-action` を設定すると、PR の�
 
 > **「サクッと設定したい」場合**: グローバルスキル `/setup-github-claude-code-review` が、本ドキュメントを正本として workflow 配置・secret 設定案内・検証手順までを一括で実行する（後述 §6）。本ドキュメントはその根拠であり、手動設定時の手順書でもある。
 
-> **マネージド版との違い**: Team / Enterprise の組織では、Anthropic のインフラで PR をレビューする**マネージド Code Review**（2026-10-15 GA）も使える。こちらは Owner が Admin settings で有効化し Claude GitHub App を入れるだけで、workflow ファイル・secret は不要だが、課金は usage credits から組織へ行く。本ドキュメントの claude-code-action は自前の runner で動き、Claude API キーやクラウドプロバイダの認証情報があれば使える（本リポジトリは `CLAUDE_CODE_OAUTH_TOKEN`）。比較と仕様は [code-review.md](code-review.md) を参照。
+> **マネージド版との違い**: Team / Enterprise の組織では、Anthropic のインフラで PR をレビューする**マネージド Code Review**（2026-10-15 GA）も使える。こちらは Owner が Admin settings で有効化し Claude GitHub App を入れるだけで、workflow ファイル・secret は不要だが、課金は usage credits から組織へ行く。本ドキュメントの claude-code-action は自前の runner で動き、Claude API キーやクラウドプロバイダの認証情報があれば使える（本リポジトリは `CLAUDE_CODE_OAUTH_TOKEN`）。比較と仕様は公式の [Code Review（日本語版）](https://code.claude.com/docs/ja/code-review) を参照。
 
 ---
 
@@ -86,7 +86,7 @@ jobs:
 
 | 設定 | 意図 |
 |---|---|
-| `on: pull_request` types | PR の作成・更新・再オープン・draft 解除でレビューを起動。コメントトリガーを持たないため、マネージド Code Review の `@claude review` コメントでは起動しない（既定の `@claude` trigger phrase でコメントに反応する workflow を足す場合は、公式の案内どおり `trigger_phrase` を変えて衝突を避ける。[code-review.md §5.4](code-review.md#54-github-actions-の-claude-code-action-と併用する場合)） |
+| `on: pull_request` types | PR の作成・更新・再オープン・draft 解除でレビューを起動。コメントトリガーを持たないため、マネージド Code Review の `@claude review` コメントでは起動しない（既定の `@claude` trigger phrase でコメントに反応する workflow を足す場合は、公式の案内どおり `trigger_phrase` を変えて衝突を避ける。[公式の「Claude Code GitHub Action と併用する」（日本語版）](https://code.claude.com/docs/ja/code-review-pull-requests#use-code-review-alongside-the-claude-code-github-action)） |
 | `concurrency` + `cancel-in-progress` | push 連打時に古い run をキャンセルし、重複レビューと API コストを抑える |
 | `if: head.repo.full_name == github.repository` | fork PR をスキップ（fork には secret が渡らず必ず失敗するため） |
 | `permissions`（最小権限） | `contents:read` / `pull-requests:write` / `id-token:write` のみ。未使用権限（`issues` 等）は付けない |
@@ -256,7 +256,7 @@ code review workflow file to your repository, this is normal and you should igno
 ## 関連ドキュメント
 
 - [Claude で書いたコードを、なぜ Claude にレビューさせるのか](why-ai-review-ai-code.md) — CI のレビューが効く理由と限界
-- [マネージド Code Review（Team / Enterprise）](code-review.md) — workflow 不要のマネージド版、ローカル `/code-review` との比較
-- [ClaudeCode Skills ガイド](skills.md) — スキルの frontmatter・発火条件
-- [ClaudeCode の設定ファイル一覧と役割](config-files.md) — `settings.json` 等の権限設定
-- [ClaudeCode Hooks ガイド](hooks.md) — 決定論的な自動実行（CLAUDE.md との違い）
+- [公式の Code Review（日本語版）](https://code.claude.com/docs/ja/code-review) — workflow 不要のマネージド版（Team / Enterprise）、ローカル `/code-review` との比較
+- [公式の Skills（日本語版）](https://code.claude.com/docs/ja/skills) — スキルの frontmatter・発火条件
+- [公式の設定ファイルと優先順位（日本語版）](https://code.claude.com/docs/ja/settings) — `settings.json` 等の権限設定
+- [公式の Hooks リファレンス（日本語版）](https://code.claude.com/docs/ja/hooks) — 決定論的な自動実行

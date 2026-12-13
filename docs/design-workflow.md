@@ -186,5 +186,5 @@ description が競合するとスキル選択の精度が落ちるため、**ど
 - [AI デザイン制作ツール](ai-design-tools.md) — Claude Design / Figma Make / v0 / Google Stitch の仕様と現在地
 - [デザイントークン](design-tokens.md) — トークンの概念・DTCG 2025.10・正本の置き場所
 - [MCP サーバーの追加方法](mcp-setup.md)
-- [Skills ガイド](skills.md)
+- [公式の Skills（日本語版）](https://code.claude.com/docs/ja/skills)
 - [ベストプラクティス](best-practices.md)

@@ -24,6 +24,8 @@
 
 `README.md` serves as the overview and table of contents; detailed docs live under `docs/`.
 
+Official explanations of Claude Code features are left to the official Japanese docs (https://code.claude.com/docs/ja). Do not add docs that mirror an official page; `docs/` holds only the owner's judgment, measurements, and operations. Link to the official page instead.
+
 ```
 README.md                            ← overview, principles, doc links
 docs/
@@ -31,26 +33,16 @@ docs/
 ├── design-workflow.md               ← Design tool decision guide (Claude Design / Figma / skills), adoption criteria for third-party design tools, how to make logos and brand assets
 ├── ai-design-tools.md               ← AI design tool specs (Claude Design, Figma Make / MCP, v0, Google Stitch) + /design-sync walkthrough
 ├── design-tokens.md                 ← Design tokens: concepts, DTCG 2025.10 stable spec, source-of-truth strategies, AI tool ingestion
-├── config-files.md                  ← ClaudeCode configuration files and their roles
-├── claude-desktop.md                ← Claude Desktop configuration files
 ├── mcp-setup.md                     ← MCP server setup guide (incl. scope precedence, plugin vs claude.ai connector dedup troubleshooting)
 ├── slack-mcp-multi-workspace.md     ← Slack MCP with two workspaces: plugin vs claude.ai connector dedup, per-project workspace split
 ├── figma-mcp.md                     ← Figma MCP (official plugin): OAuth auth model, readable files, whoami check, account-switching runbook
-├── slash-commands.md                ← ClaudeCode slash commands guide
-├── skills.md                        ← ClaudeCode Skills guide
 ├── skills-progressive-disclosure.md ← Skills progressive disclosure design
-├── plugins.md                       ← ClaudeCode Plugins guide
-├── mods.md                          ← Mods (plugin function hooks) — event interception, trust model, built-in mods, management
 ├── sub-agents.md                    ← ClaudeCode SubAgents guide
-├── claude-projects.md               ← Claude Projects — coordinator + parallel cloud-session threads, defaults, availability
-├── hooks.md                         ← ClaudeCode Hooks guide
 ├── memory.md                        ← Memory (CLAUDE.md) system guide
 ├── session-history.md               ← Session JSONL store, --resume cwd matching, safe directory-rename procedure, Zed/ACP visibility
 ├── harness.md                       ← Anthropic's agentic harness design guide
-├── best-practices.md                ← ClaudeCode best practices (kept fresh via the claude-docs-sync skill)
-├── claude-tag.md                    ← Claude Tag (org-shared @Claude in Slack) — which repo config loads, session/sandbox model, per-scope permissions, usage billing
+├── best-practices.md                ← ClaudeCode best practices and the owner's judgment (updates proposed by the global claude-whats-new skill)
 ├── github-actions-claude-code-review.md ← GitHub Actions claude[bot] PR review setup (2-layer permissions, troubleshooting)
-├── code-review.md                   ← Managed Code Review (Team / Enterprise, GA) — setup, review levels, REVIEW.md, billing, comparison with local /code-review and the Action
 ├── why-ai-review-ai-code.md         ← Why Claude-written code still gets a claude[bot] review in CI (context separation, self-evaluation bias, CI vs local /code-review, limits)
 ├── zed.md                           ← Zed editor guide (ACP host for Claude Code, shortcuts, dev workflow, parallel agents)
 ├── zed-shortcuts.md                 ← Personal cheatsheet for the customized keymap.json (multi-project navigation, mnemonics, troubleshooting)
@@ -69,8 +61,7 @@ docs/
 ├── ai-frameworks/                   ← Beginner learning series on 15 AI/ML frameworks in 4 layers (foundations / models & training / serving / agents); index = README.md, one file per framework
 ├── python/                          ← Python learning guide for web developers coming from JS / TS; index = README.md, steps/ = hands-on steps building one app, topics/ = per-tool summaries
 ├── diagrams/                        ← Mermaid / image assets referenced from the docs above
-├── images/                          ← Screenshots referenced from the docs above (one subfolder per doc)
-└── sync-reports/                    ← Dated diff reports produced by the claude-docs-sync skill
+└── images/                          ← Screenshots referenced from the docs above (one subfolder per doc)
 
 # local-only (gitignored)
 docs/jarvis/
@@ -103,7 +94,7 @@ Why plain links instead of @-imports:
   links are a lighter-weight step for pure reference docs; a link has no auto-firing mechanism
   (unlike a skill's description match), so Claude reads on demand.
 - Do NOT convert these back to @-imports without re-checking cost via /context.
-- Follow-up (claude[bot] review, PR #12): some converted files (e.g. best-practices.md, hooks.md)
+- Follow-up (claude[bot] review, PR #12): some converted files (e.g. best-practices.md, harness.md)
   double as operational guides. If on-demand reading of one stops being reliable in practice,
   promote just that file to a path-scoped rule under .claude/rules/ rather than reverting to @-import.
 -->
@@ -113,26 +104,16 @@ Why plain links instead of @-imports:
 - Design workflow & tool decision guide: [docs/design-workflow.md](docs/design-workflow.md)
 - AI design tool specs & comparison: [docs/ai-design-tools.md](docs/ai-design-tools.md)
 - Design tokens (concepts, DTCG 2025.10, source-of-truth strategies): [docs/design-tokens.md](docs/design-tokens.md)
-- Configuration files: [docs/config-files.md](docs/config-files.md)
-- Claude Desktop: [docs/claude-desktop.md](docs/claude-desktop.md)
 - MCP setup: [docs/mcp-setup.md](docs/mcp-setup.md)
 - Slack MCP with multiple workspaces: [docs/slack-mcp-multi-workspace.md](docs/slack-mcp-multi-workspace.md)
 - Figma MCP auth & account switching: [docs/figma-mcp.md](docs/figma-mcp.md)
-- Slash commands: [docs/slash-commands.md](docs/slash-commands.md)
-- Skills guide: [docs/skills.md](docs/skills.md)
 - Skills progressive disclosure: [docs/skills-progressive-disclosure.md](docs/skills-progressive-disclosure.md)
-- Plugins guide: [docs/plugins.md](docs/plugins.md)
-- Mods guide: [docs/mods.md](docs/mods.md)
 - SubAgents guide: [docs/sub-agents.md](docs/sub-agents.md)
-- Claude Projects guide: [docs/claude-projects.md](docs/claude-projects.md)
-- Hooks guide: [docs/hooks.md](docs/hooks.md)
 - Memory (CLAUDE.md) guide: [docs/memory.md](docs/memory.md)
 - Session history & `--resume` guide: [docs/session-history.md](docs/session-history.md)
 - Harness design guide: [docs/harness.md](docs/harness.md)
 - Best practices: [docs/best-practices.md](docs/best-practices.md)
-- Claude Tag (Slack) guide: [docs/claude-tag.md](docs/claude-tag.md)
 - GitHub Actions Claude Code review: [docs/github-actions-claude-code-review.md](docs/github-actions-claude-code-review.md)
-- Managed Code Review: [docs/code-review.md](docs/code-review.md)
 - Why Claude reviews Claude's code: [docs/why-ai-review-ai-code.md](docs/why-ai-review-ai-code.md)
 - Zed editor guide: [docs/zed.md](docs/zed.md)
 - Zed shortcuts cheatsheet: [docs/zed-shortcuts.md](docs/zed-shortcuts.md)
@@ -160,15 +141,11 @@ Why plain links instead of @-imports:
 
 `docs/best-practices.md` is an important document built by carefully reading and analyzing the official ClaudeCode documentation. Because best practices change continuously as ClaudeCode evolves, **editing is permitted, on the premise that updates are grounded in official primary sources (English)**. The former "do-not-edit (sanctuary)" designation has been lifted.
 
-- Prefer updating through the `claude-docs-sync` skill (`/claude-docs-sync`), which researches the latest official information and applies changes safely via: diff report → user approval → apply.
+- Updates are proposed by the global `claude-whats-new` skill. It reads the latest official information, writes a private learning digest outside this repository, and proposes changes only to the docs that hold the owner's judgment (such as `best-practices.md` and `harness.md`). **Apply a proposal only after the owner approves it.**
 - When editing manually, always ground changes in official primary sources and record the source URL and the update date.
 - For model-generation notes, append (keep the history) rather than replace, so the evolution stays traceable.
 
-> **Where the `claude-docs-sync` skill lives**: the skill body is **not** in this repository. Every ClaudeCode skill and plugin is version-controlled in the private `avengers` repository, and this one is no exception — the real files are at `avengers/dot-claude/global/skills/claude-docs-sync/`, symlinked into `.claude/skills/claude-docs-sync` here.
->
-> - **Edit it on the avengers side**, then commit there. Editing through the symlink also writes to avengers (the only copy), so that path works too — just remember the commit belongs to avengers.
-> - It stays a **project-scope** skill on purpose. It is JARVIS-repository-specific (it exits early unless `docs/` and the fingerprint files are present), so putting it in `~/.claude/skills/` would load its description into every other project's context for no benefit. Official docs confirm a project-location skill entry may be a symlink, so scope and single-source management are not in conflict here.
-> - The symlink itself is gitignored (it would otherwise commit an absolute local path to a public repo). `.claude/skills/.gitkeep` keeps the directory tracked so `avengers/bootstrap.sh` has somewhere to place the link after a fresh clone.
+> **Where the `claude-whats-new` skill lives**: it is a global (personal) skill, version-controlled in the private `avengers` repository like every other ClaudeCode skill and plugin. Edit and commit it there. There is no project-scoped skill or symlink for it in this repository; the former project skill `claude-docs-sync` and the mirror docs it kept in sync were retired.
 
 ## Operating Principles (decision criteria)
 

@@ -75,7 +75,7 @@ grep -E 'Lazy dedup|Suppressing claude.ai connector' "$log"; rm -f "$log"
 
 API キー（Personal Access Token、PAT）で動く Figma MCP は、公式 plugin とは別のサーバーである。たとえばサードパーティ製の Framelink（`figma-developer-mcp`）は、PAT を `--figma-api-key` か環境変数 `FIGMA_API_KEY` で受け取る。本リポジトリの環境では、一部のプロジェクトにだけ local scope で登録している（[tool-stack.md](tool-stack.md)）。
 
-local scope の登録は、`claude mcp list` では今いるディレクトリの分しか表示されない（[mcp-setup.md のスコープの使い分け](mcp-setup.md#スコープの使い分け)）。登録しているプロジェクトをすべて探すには、次のように実行する。
+local scope の登録は、`claude mcp list` では今いるディレクトリの分しか表示されない（公式の [MCP（日本語版）の「ローカルスコープ」](https://code.claude.com/docs/ja/mcp#local-scope)）。登録しているプロジェクトをすべて探すには、次のように実行する。
 
 ```bash
 jq -r '.projects | to_entries[] | select((.value.mcpServers // {}) | tostring | test("figma-developer-mcp")) | .key' ~/.claude.json
@@ -85,7 +85,7 @@ jq -r '.projects | to_entries[] | select((.value.mcpServers // {}) | tostring | 
 
 ## 2. 同時に使える Figma アカウントは 1 つ
 
-同じサーバーが複数の場所で定義されたときの優先順位と、重複の判定方法は [mcp-setup.md](mcp-setup.md#同じサーバーが複数の場所にあるとき) にまとめた。Figma に当てはめると、次のようになる。
+同じサーバーが複数の場所で定義されたときの優先順位と、重複の判定方法は公式の [MCP（日本語版）の「スコープの階層と優先順位」](https://code.claude.com/docs/ja/mcp#scope-hierarchy-and-precedence) にある。Figma に当てはめると、次のようになる。
 
 - サインインはサーバーの定義ごとに 1 つで、`claude mcp login <name>` も名前で指定する。`plugin:figma:figma` が持てるのは 1 アカウント分である
 - plugin と同じ URL のサーバーを local / project / user scope に足すと、plugin の方が重複として外れる。plugin と並べて 2 本目を持つことはできない
@@ -109,7 +109,7 @@ claude mcp login plugin:figma:figma
 
 - サーバー名は、plugin の scoped name である `plugin:figma:figma` を使う。docs には "The server itself registers under the scoped name `plugin:<plugin-name>:<server-name>`" とある
 - セッションの中からなら、`/mcp` で `plugin:figma:figma` を選び、**Clear authentication** の後に **Authenticate** を選んでも同じ操作になる
-- `logout` / `login` の詳しい挙動と、ブラウザが開かない環境で使う `--no-browser` は、[mcp-setup.md の MCP 管理コマンド一覧](mcp-setup.md#mcp-管理コマンド一覧) を参照
+- `logout` / `login` の詳しい挙動と、ブラウザが開かない環境で使う `--no-browser` は、公式の [MCP（日本語版）の「コマンドラインから認証する」](https://code.claude.com/docs/ja/mcp#authenticate-from-the-command-line) を参照
 - 切り替えると、元のアカウントでしか開けないファイルは読めなくなる。戻すときは、同じ手順を元のアカウントで行う
 
 > **実測（2026-11-07）**: 業務用のアカウントから個人用のアカウント（Education プラン）に切り替えた。新しいセッションで `whoami` が個人用のアカウントを返し、個人用チームのデザインファイルの node を `get_metadata` で取得できた。

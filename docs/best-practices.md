@@ -93,7 +93,7 @@ Claudeが自分で検証できる環境を作ることで、パフォーマン�
 
 UIの変更を Claude 自身に動作確認させたい場合は **[Claude in Chrome](https://code.claude.com/docs/en/chrome) 拡張**が有効（Chrome / Edge と、Brave / Arc / Vivaldi / Opera などの Chromium 系ブラウザに対応・WSL 非対応。Pro / Max / Ultra / Team / Enterprise の直接契約で `/login` サインインが必要で、API キーや `claude setup-token` の認証では使えない。2026-10-11 時点の公式ページに beta 表記は無い。Ultra は 2026-11-01 に追記）。新しいタブを開き UI を実際にテストし、コードが期待通り動くまでイテレーションさせられる。
 
-**`/goal` — Verification loop の常駐システム**: 公式版 best-practices は 2026-07 更新で `/goal` を **verification loop の first-class システム**として正式紹介した。`/goal <完了条件>` で完了条件を宣言すると、裏で別の evaluator が spawn され、**毎ターン後に完了条件を再チェック**する。ターンを跨ぐ Goal drift (当初の受け入れ基準が長時間タスクで忘れられる問題、[harness.md §4.7](harness.md#47-dynamic-workflowsopus-48公式体系化) 参照) の対策として設計されている。解除は `/goal clear`。長時間の自律実行 (auto mode + Fable 5 + `/goal`) で威力を発揮する。詳細な UI は [slash-commands.md](slash-commands.md) 参照。
+**`/goal` — Verification loop の常駐システム**: 公式版 best-practices は 2026-07 更新で `/goal` を **verification loop の first-class システム**として正式紹介した。`/goal <完了条件>` で完了条件を宣言すると、裏で別の evaluator が spawn され、**毎ターン後に完了条件を再チェック**する。ターンを跨ぐ Goal drift (当初の受け入れ基準が長時間タスクで忘れられる問題、[harness.md §4.7](harness.md#47-dynamic-workflowsopus-48公式体系化) 参照) の対策として設計されている。解除は `/goal clear`。長時間の自律実行 (auto mode + Fable 5 + `/goal`) で威力を発揮する。詳細な UI は公式の [/goal（日本語版）](https://code.claude.com/docs/ja/goal) 参照。
 
 > **⚠️ Opus 5 世代での「検証」の扱い（2026-07-24 以降）**: 本章の原則（**検証できる環境を与える**）は Opus 5 でも変わらず最重要である。変わったのは「**誰に検証させるか**」の 2 点である。
 >
@@ -399,7 +399,7 @@ MCPサーバーにより、issueトラッカーからの機能実装・データ
 
 > **公式方針としての位置づけ（2026-07-24）**: skills は「**Upfront Info → Progressive Disclosure**」（前掲の 6 転換の③）を実現する主要手段として公式に位置づけられた。「使うかもしれない情報」を CLAUDE.md に前倒しで置くのではなく、**skills に逃がして必要時に読ませる**のが Claude 5 世代の標準設計である。設計の具体は [skills-progressive-disclosure.md](skills-progressive-disclosure.md) を参照。
 >
-> 検証系スキルの構成については、**`/verify` が自発起動しない**点に注意する（v2.1.215 で `/verify` と `/code-review` の自発起動が止まり、現行では `/code-review` だけ Claude が自ら起動できる。2026-10-11 更新。[skills.md](skills.md) / [Code review in the terminal - Let Claude start the review](https://code.claude.com/docs/en/code-review-local#let-claude-start-the-review) 参照。リンク先は 2026-11-01 に張り替えた）。検証を確実に走らせるには **Standalone / Embedded / Chained / PR-wide の 4 配置モデル**のいずれかを自分で組む（[harness.md](harness.md) §4.8）。Anthropic 社内では `/code-review` → `/simplify` → `/verify` → 独自デザインチェックのチェーンが使われている。
+> 検証系スキルの構成については、**`/verify` が自発起動しない**点に注意する（v2.1.215 で `/verify` と `/code-review` の自発起動が止まり、現行では `/code-review` だけ Claude が自ら起動できる。2026-10-11 更新。公式の [Skills（日本語版）](https://code.claude.com/docs/ja/skills) / [Code review in the terminal - Let Claude start the review](https://code.claude.com/docs/en/code-review-local#let-claude-start-the-review) 参照。リンク先は 2026-11-01 に張り替えた）。検証を確実に走らせるには **Standalone / Embedded / Chained / PR-wide の 4 配置モデル**のいずれかを自分で組む（[harness.md](harness.md) §4.8）。Anthropic 社内では `/code-review` → `/simplify` → `/verify` → 独自デザインチェックのチェーンが使われている。
 
 **ドメイン知識の例**（関連タスク時に自動適用）:
 ```markdown
@@ -646,7 +646,7 @@ claude -p "<プロンプト>" --output-format json | your_command
 
 `--output-format stream-json` は **`--verbose` と併用する**のが公式の使い方である。
 
-> ⚠️ **`-p` 実行も既定では resumable なセッションを作る**（2026-08-12 追記）。`--no-session-persistence` を渡さない限り transcript が `~/.claude/projects/` に書かれる。スクリプトから大量に `-p` を回すと履歴が汚れるため、使い捨て実行では明示的に付ける（[session-history.md](session-history.md) 参照）。
+> ⚠️ **`-p` 実行も既定では resumable なセッションを作る**（2026-08-12 追記）。`--no-session-persistence` を渡さない限り transcript が `~/.claude/projects/` に書かれる。スクリプトから大量に `-p` を回すと履歴が汚れるため、使い捨て実行では明示的に付ける（公式の [CLI リファレンス（日本語版）](https://code.claude.com/docs/ja/cli-reference) 参照）。
 
 > **途中で切れたテキスト応答は自動で続きが書かれる**（2026-10-11 追記）: `-p` / Agent SDK / cloud セッションで、サーバーエラー・接続断・stall によってメイン会話の応答が途中で切れ、その部分応答がテキストだけ（ツール呼び出しなし）の場合、ClaudeCode は部分出力を残したまま Claude に続きを促す（連続 3 回まで。v2.1.246 以上）。`The response above may be incomplete` の通知が出るのは、この 3 回を使い切った後だけである。subagent の切れた応答も、対話・非対話を問わず同じように続きを促される（v2.1.257 以上）。出典: [Errors - The response above may be incomplete](https://code.claude.com/docs/en/errors)
 
@@ -759,7 +759,7 @@ auto mode は別の分類器モデルがコマンドを審査し、スコープ�
 - **classifier の呼び出しが無課金になるのは server-side classifier review が効くセッションだけ**である（2026-10-11 訂正: 以前は「分類器呼び出しは usage limit に計上されなくなった」と一律に書いていた）。server-side review ではサーバーがモデルリクエストの一部として判定するため、別の classifier 呼び出しが発生しない。gateway / proxy がリクエストや結果を落とす場合や、platform・region・credential が未対応の場合は ClaudeCode 自身の classifier リクエストに戻り、Enterprise / Claude API / Claude Platform on AWS / Bedrock / Google Cloud / Foundry では token 使用量に計上される（その旨の通知が出る。Pro / Max / Ultra / Team では通知は出ない。`/status` の **Auto mode server** 行で確認できる）。2026-11-01 追記: 通知は対象の action を止めて答えを待ち、**Enter** で続行（そのセッションでは再表示しない。gateway 名が出ていればこのマシンで 24 時間出ない）、**Esc** / **Ctrl+C** で action を実行せずにターンを止める。答えを待てない `-p` では stderr に、`stream-json` では `system` warning に同じ文が出る。出典: [Auto mode classifier request charges](https://code.claude.com/docs/en/auto-mode-classifier-billing)
 - classifier のブロックが **3 回連続**またはセッション累計 **20 回**に達すると、auto mode を抜けて通常の prompt に戻る（**閾値は設定不可**。`-p` では prompt に戻らず、その action を実行しないまま run が続く）。
 
-> つまり「長時間の自律実行では auto mode を明示指定する」という運用は、**対話セッションでは明示指定しなくても既定でそうなった**。ただし **`-p` での非インタラクティブ実行は Manual で始まる**（v2.1.302 以降は常に。それ未満は条件による）点に注意する。除外条件の詳細と設定キーは [config-files.md](config-files.md) を参照。
+> つまり「長時間の自律実行では auto mode を明示指定する」という運用は、**対話セッションでは明示指定しなくても既定でそうなった**。ただし **`-p` での非インタラクティブ実行は Manual で始まる**（v2.1.302 以降は常に。それ未満は条件による）点に注意する。除外条件の詳細と設定キーは公式の [権限モード（日本語版）](https://code.claude.com/docs/ja/permission-modes#which-mode-a-session-starts-in) を参照。
 
 #### auto mode を本番運用する際の設計指針（公式ブログ）
 
@@ -850,7 +850,7 @@ Opus 4.7 は **「コーディング・エンタープライズワークフロ�
 | 長時間タスク | — | **compaction 回数減・回復改善**、long-context 改善 | 長セッションでスタイル方向性を保持 |
 | judgment | — | 質問を返す・自分のミスを捕捉・不健全な計画に push back する傾向が強化 | |
 
-> **tokenizer（2026-08-04 更新）**: Opus 4.8 **固有**の tokenizer 変更は公式に記述がなく、「4.8 で tokenizer がさらに変わった」とは断定しない。ただし公式 [Migration guide](https://platform.claude.com/docs/en/about-claude/models/migration-guide) が「**Claude Opus 4.7 introduced a new tokenizer, which later Opus models, including Claude Opus 5, also use**」と明記したため（2026-08-04 時点の記述。2026-10-11 時点の migration guide はモデル別ガイドへの索引ページに変わり、[Models overview](https://platform.claude.com/docs/en/models/overview) が「current tokenizer (introduced with Claude Opus 4.7)」と書いている）、**Opus 4.7 / 4.8 / Opus 5 は同一 tokenizer 世代**であることが確定した（4.7 以前のモデル比で 1x〜1.35x、最大 ~35% 増）。詳細は [model-comparison.md](model-comparison.md) §3.2 を参照。また、Opus 4.7 のような **専用ベストプラクティスブログ記事は 2026-05-30 時点で未確認**。Opus 4.8 のチューニング指針は [model-config](https://code.claude.com/docs/en/model-config) / [Introducing Claude Opus 4.8](https://www.anthropic.com/news/claude-opus-4-8) に分散して掲載されている。**2026-10-11 追記**: platform docs に専用の [Prompting Claude Opus 4.8](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-4-8)（冗長性・effort 較正・tool use・subagents・frontend の既定）が載った。
+> **tokenizer（2026-08-04 更新）**: Opus 4.8 **固有**の tokenizer 変更は公式に記述がなく、「4.8 で tokenizer がさらに変わった」とは断定しない。ただし公式 [Migration guide](https://platform.claude.com/docs/en/about-claude/models/migration-guide) が「**Claude Opus 4.7 introduced a new tokenizer, which later Opus models, including Claude Opus 5, also use**」と明記したため（2026-08-04 時点の記述。2026-10-11 時点の migration guide はモデル別ガイドへの索引ページに変わり、[Models overview](https://platform.claude.com/docs/en/models/overview) が「current tokenizer (introduced with Claude Opus 4.7)」と書いている）、**Opus 4.7 / 4.8 / Opus 5 は同一 tokenizer 世代**であることが確定した（4.7 以前のモデル比で 1x〜1.35x、最大 ~35% 増）。また、Opus 4.7 のような **専用ベストプラクティスブログ記事は 2026-05-30 時点で未確認**。Opus 4.8 のチューニング指針は [model-config](https://code.claude.com/docs/en/model-config) / [Introducing Claude Opus 4.8](https://www.anthropic.com/news/claude-opus-4-8) に分散して掲載されている。**2026-10-11 追記**: platform docs に専用の [Prompting Claude Opus 4.8](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-4-8)（冗長性・effort 較正・tool use・subagents・frontend の既定）が載った。
 
 **Dynamic Workflows / ultracode（Opus 4.8 の新機能。リリース当時は research preview）:**
 
@@ -858,7 +858,7 @@ Opus 4.7 は **「コーディング・エンタープライズワークフロ�
 
 > **2026-10-11 更新（v2.1.284 で ultracode が effort から独立）**: ultracode は `/effort` の中の**独立したトグル**になり、セッションがどの effort で動いていても workflow を計画する（`/effort ultracode` / `/effort ultracode off`、スライダーでは `Tab`）。ultracode の ON / OFF は effort を変えず、**`--effort ultracode` と Agent SDK の `effortLevel: "ultracode"` だけが ultracode を ON にしたうえで effort を `xhigh` にする**。`/effort ultracode` はそのセッション限りで、常時 ON にするなら設定キー `ultracode: true` を使う。v2.1.284 未満は、ultracode を ON にすると `xhigh` に固定され、別のレベルを選ぶと OFF になった。dynamic workflows 自体は全有料プラン（Pro は `/config` で有効化）・Anthropic API・Bedrock / Google Cloud's Agent Platform / Microsoft Foundry で使え、モデルが `xhigh` に対応していない場合は ultracode を使えない（[Model configuration](https://code.claude.com/docs/en/model-config) / [Workflows](https://code.claude.com/docs/en/workflows)）。
 
-> **v2.1.210 / v2.1.219 での変更**: ① **`ultracode` キーワードは人間入力起点でのみ発火する**（`-p` / SDK の非 human 入力・scheduled task・webhook・PR コメントからは起動しない）② **dynamic workflows に size guideline の既定が入り**、「1 セッションで数百の並列 subagent」は既定挙動ではなくなった。既定は `medium`（**agent 10 体未満**）で、v2.1.271 以降は Pro プランだと `small`（5 体未満）になる。`large` は 50 体未満。guideline は上限ではなく Claude への助言で、プロンプトで規模を指定すればそちらが優先される。大規模ファンアウトには `workflowSizeGuideline` を `unrestricted` にする（[harness.md](harness.md) §4.7 / [config-files.md](config-files.md) 参照）。**2026-10-11 更新**: v2.1.219 の導入時は medium が「agent 15 体未満」だったが、v2.1.271 で 10 体未満に引き下げられた（[CHANGELOG](https://code.claude.com/docs/en/changelog) 2.1.271「lowered the medium …」。現行の workflows ページは 10 体未満）。
+> **v2.1.210 / v2.1.219 での変更**: ① **`ultracode` キーワードは人間入力起点でのみ発火する**（`-p` / SDK の非 human 入力・scheduled task・webhook・PR コメントからは起動しない）② **dynamic workflows に size guideline の既定が入り**、「1 セッションで数百の並列 subagent」は既定挙動ではなくなった。既定は `medium`（**agent 10 体未満**）で、v2.1.271 以降は Pro プランだと `small`（5 体未満）になる。`large` は 50 体未満。guideline は上限ではなく Claude への助言で、プロンプトで規模を指定すればそちらが優先される。大規模ファンアウトには `workflowSizeGuideline` を `unrestricted` にする（[harness.md](harness.md) §4.7 / 公式の [すべての設定（日本語版）](https://code.claude.com/docs/ja/settings-reference#workflowsizeguideline) 参照）。**2026-10-11 更新**: v2.1.219 の導入時は medium が「agent 15 体未満」だったが、v2.1.271 で 10 体未満に引き下げられた（[CHANGELOG](https://code.claude.com/docs/en/changelog) 2.1.271「lowered the medium …」。現行の workflows ページは 10 体未満）。
 
 ### Claude Fable 5 / Claude Mythos 5 への更新（2026-06-09 リリース）
 
@@ -956,7 +956,7 @@ Opus 4.7 は **「コーディング・エンタープライズワークフロ�
 | **2026-07-19 23:59:59 PT 以降（確定）** | **プロモ終了。以降の扱いはプラン別に分岐する**（当初想定の「全プラン一律で usage credits 必須」ではなくなった）: **Max / Team premium seat は 50% 枠が標準機能として継続（追加費用なし）**、**Pro / Team standard seat は weekly limit の対象外となり usage credits が必要**（対象 seat には one-time credit が付与される） |
 
 - **利用環境への影響**: Max プランであればプロモ終了後も 50% 枠が無償で継続するため、実務上の変化はない。Pro / Team standard seat を併用している場合のみ usage credits の有効化を検討する
-- Fable 5 の 50% 上限は「独立割当」ではなく **weekly limit 全体の残りに対する天井**。他モデルで既に消費した分は Fable 5 側の上限にも影響する（詳細は `docs/model-comparison.md` §4.3 参照）
+- Fable 5 の 50% 上限は「独立割当」ではなく **weekly limit 全体の残りに対する天井**。他モデルで既に消費した分は Fable 5 側の上限にも影響する（詳細は [Claude Fable 5 promotional access](https://support.claude.com/en/articles/15424964-claude-fable-5-promotional-access) 参照）
 - 出典: [Redeploying Fable 5 and Mythos 5](https://www.anthropic.com/news/redeploying-fable-5) / [Claude Fable 5 promotional access](https://support.claude.com/en/articles/15424964-claude-fable-5-promotional-access) / [usage credits の管理](https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans)（**2026-07-26 確認**）
 
 **Fable 5 を選ぶ判断基準**:
@@ -1159,7 +1159,7 @@ Opus 5 で最も重要な変化は、**旧世代向けに書いたプロンプ�
 
 | 追加すべき指示 | 理由 |
 |---|---|
-| **委任の抑制** | Opus 5 は subagent 委任が過剰になりがち。公式推奨文言は「大規模かつ真に独立・並列化可能な作業のみ委任。数回の tool call で終わる作業は委任しない。**自分の作業の verify / double-check に subagent を使わない**。1 体で足りるなら 1 体」。決定論的な spawn 上限（[sub-agents.md](sub-agents.md) の 3 種の cap）と併用する。2026-11-01 追記: 公式は「ClaudeCode は `claude_code` system prompt preset を使う時、Opus 5 向けの委任指示を自分で付ける。system prompt を独自にするか省く場合だけ自分で足す」とする |
+| **委任の抑制** | Opus 5 は subagent 委任が過剰になりがち。公式推奨文言は「大規模かつ真に独立・並列化可能な作業のみ委任。数回の tool call で終わる作業は委任しない。**自分の作業の verify / double-check に subagent を使わない**。1 体で足りるなら 1 体」。決定論的な spawn 上限（公式の [サブエージェント（日本語版）](https://code.claude.com/docs/ja/sub-agents)にある上限）と併用する。2026-11-01 追記: 公式は「ClaudeCode は `claude_code` system prompt preset を使う時、Opus 5 向けの委任指示を自分で付ける。system prompt を独自にするか省く場合だけ自分で足す」とする |
 | **応答の長さ指定** | 既定の応答が長くなった。**effort を下げても可視応答は短くならない**ため、長さは明示プロンプトで制御する |
 | **成果物の冗長性抑制** | ディスクに書くドキュメント・コードも長くなる。「filler / redundant summary / boilerplate で埋めない」旨を指示する |
 | **narration の cadence 指定** | agentic セッション中の進捗報告が増える。報告頻度を明示指定して調整する |
@@ -1185,7 +1185,7 @@ verification loop の 4 配置モデル（Standalone / Embedded / Chained / PR-w
 
 #### auto mode との関係
 
-auto mode 対応モデルは公式に「Opus 4.6 **or later** / Sonnet 4.6 **or later**」という**開区間表現**で定義されているため、**Opus 5 も含まれる**（2026-08-12 更新。以前ここに残っていた「Opus 5 は未確認」という記述は、同文書の別箇所で既に解消済みの取り残しだったため削除した）。なお auto mode の**分類器モデルは v2.1.210 以降 Sonnet 5 が既定**である（[config-files.md](config-files.md) 参照）。
+auto mode 対応モデルは公式に「Opus 4.6 **or later** / Sonnet 4.6 **or later**」という**開区間表現**で定義されているため、**Opus 5 も含まれる**（2026-08-12 更新。以前ここに残っていた「Opus 5 は未確認」という記述は、同文書の別箇所で既に解消済みの取り残しだったため削除した）。なお auto mode の**分類器モデルは v2.1.210 以降 Sonnet 5 が既定**である（公式の [権限モード（日本語版）](https://code.claude.com/docs/ja/permission-modes#default-classifier-model) 参照）。
 
 #### モデル世代で挙動が割れるツール（2026-08-16 追記）
 
@@ -1198,7 +1198,7 @@ auto mode 対応モデルは公式に「Opus 4.6 **or later** / Sonnet 4.6 **or 
 | **`EndConversation` ツール** | Opus 4.8 / Sonnet 5 / Fable 5 とその後継で、**対話ターミナルセッションに限り**提供される（`-p` / Agent SDK / VS Code 拡張のパネル / GitHub Actions / cloud セッション / `--bare`、Bedrock 等の provider では無し）。持続的な悪用入力に対する最終手段か、ユーザーが実演を求めて終了を確認した時だけ使われ、終了したセッションはロックされる。deny ルールや `--disallowedTools` では外せない。subagent には渡らない | 提供されない | v2.1.214（2026-11-01 訂正: 以前は v2.1.213 と書いていたが、CHANGELOG の追加の項は 2.1.214） |
 | **`Glob` / `Grep` ツール**（2026-11-01 追記。モデル世代ではなく OS で割れる） | macOS / Linux / WSL では**既定のツールから外れ**、Claude は Bash の `find` / `grep`（埋め込みの `bfs` / `ugrep`）で検索する。この検索は hooks と permission ルールには `Bash` 呼び出しとして届く。起動時の `--tools` / `--allowedTools`（SDK の同等オプション）に名前を入れるか、`Bash` を持たず `Glob` / `Grep` を `tools` に挙げた subagent では戻る（settings の allow ルールでは戻らない） | Windows では既定で提供 | 版の記載なし（[Tools reference](https://code.claude.com/docs/en/tools-reference)） |
 
-Task / Todo ツールの詳細（例外・SubAgent での扱い・実機観測との差異）は [sub-agents.md](sub-agents.md) を参照。
+Task / Todo ツールの仕様は、公式の [ツールリファレンス（日本語版）](https://code.claude.com/docs/ja/tools-reference) を参照する。
 
 > **2026-10-11 更新**: Task / Todo の行は以前「対象は Opus 4.8 / Sonnet 5 / Fable 5 / Mythos 5 とその後継」と除外側を列挙していたが、v2.1.268 で提供側を列挙する方式に変わった。`EndConversation` の行はこの表から欠けていたため追加した。
 
@@ -1338,7 +1338,7 @@ Spawn multiple subagents in the same turn when fanning out across items or readi
 - **自分の作業の verify / double-check に subagent を使わない**（Opus 5 は自己検証するため二重になる）
 - **1 体で足りるなら 1 体にする**
 
-加えて、**明示的な委任基準か決定論的な spawn 上限を置く**ことが推奨される。ClaudeCode 側にも **同時実行 20 / 深さ 3** のハード上限があり、ランタイム側でも暴走ファンアウトは一定程度抑止されている（**per-session 200 の上限は v2.1.224 で撤廃された**。[sub-agents.md](sub-agents.md) 参照）。`--max-budget-usd` は **background subagent も停止させる**（v2.1.217 修正）。
+加えて、**明示的な委任基準か決定論的な spawn 上限を置く**ことが推奨される。ClaudeCode 側にも **同時実行 20 / 深さ 3** のハード上限があり、ランタイム側でも暴走ファンアウトは一定程度抑止されている（**per-session 200 の上限は v2.1.224 で撤廃された**。公式の [サブエージェント（日本語版）](https://code.claude.com/docs/ja/sub-agents)参照）。`--max-budget-usd` は **background subagent も停止させる**（v2.1.217 修正）。
 
 | モデル世代 | 委任に関する既定の傾向 | プロンプトでの対処 |
 |---|---|---|
@@ -1418,12 +1418,12 @@ Anthropic が自社の SDLC で実践しているセキュリティ運用を公�
 | **auto mode の既定ブロックにホスト資格情報・コンテナ脱出系を追加** | cloud instance-metadata endpoint（`169.254.169.254` 等）からの資格情報取得とマシン自身の service account / node identity での認証、トンネル・reverse shell・書き換えた resolver / proxy 経由での public host 到達、host 所有の資格情報（node 証明書等）の読み取り、Claude が起動していない兄弟コンテナ / pod / VM や下の node への接続・スキャンを既定でブロックする。それが想定内の環境なら `autoMode.environment` の **Host containment** エントリに許可範囲（到達してよい host、metadata endpoint の可否、使う project / cluster / registry と identity）を書く。**2026-10-11 更新**: 以前は「CHANGELOG 上の名称『Containment Escape』のみが一次情報で、公式 docs に `containment` の語は無い」としていたが、現行の [permission-modes](https://code.claude.com/docs/en/permission-modes) と [auto-mode-config](https://code.claude.com/docs/en/auto-mode-config)（Host containment）に掲載された | v2.1.257 |
 | **`--add-dir` がネットワークパスを拒否** | UNC share・`/net/<host>` automount を拒否する。Windows ではマップ済みドライブレターを使う | v2.1.257 |
 | **他人の artifact 読み取りは auto mode でも確認必須** | Cowork / claude.ai cloud セッションで、自分のものでない artifact の読み取りは必ず確認が入る | v2.1.257 |
-| **project settings の `env` から一部変数が無効化** | `CLAUDE_CONFIG_DIR` / `CLAUDE_CODE_TMPDIR` / `TMPDIR` / `TMP` / `TEMP` / `HOME` / `XDG_*` などを project / local から設定できなくなった。その後、Windows の `SystemRoot` / `ComSpec` などのプログラム選択系、`OTEL_LOG_RAW_API_BODIES` などのセッション内容を書き出す変数、telemetry を ON にする・送り先を決める OpenTelemetry exporter 系（v2.1.282 以上。OFF にする値だけは project / local からも効く）も対象に加わった。2026-11-01 追記: 現行の settings-reference は、起動・同期の仕方を変える変数（`CLAUDE_CODE_PROCESS_WRAPPER` / `CLAUDE_CODE_SYNC_SKILLS` / `CLAUDE_CODE_SYNC_PLUGINS` / `CLAUDE_CODE_PLUGIN_CACHE_DIR` / `CLAUDE_CODE_PLUGIN_SEED_DIR`）、`CLAUDE_AX_` で始まる screen reader 系、`CLAUDE_CODE_USER_DIALOG_TIMEOUT_MS`、`CLAUDE_CODE_DISABLE_ATTACHMENTS`、`CLAUDE_CODE_DISABLE_FILE_MENTIONS` も挙げる（dialog timer と `CLAUDE_CODE_DISABLE_ATTACHMENTS` は v2.1.290 から）。詳細は [config-files.md](config-files.md) | — |
+| **project settings の `env` から一部変数が無効化** | `CLAUDE_CONFIG_DIR` / `CLAUDE_CODE_TMPDIR` / `TMPDIR` / `TMP` / `TEMP` / `HOME` / `XDG_*` などを project / local から設定できなくなった。その後、Windows の `SystemRoot` / `ComSpec` などのプログラム選択系、`OTEL_LOG_RAW_API_BODIES` などのセッション内容を書き出す変数、telemetry を ON にする・送り先を決める OpenTelemetry exporter 系（v2.1.282 以上。OFF にする値だけは project / local からも効く）も対象に加わった。2026-11-01 追記: 現行の settings-reference は、起動・同期の仕方を変える変数（`CLAUDE_CODE_PROCESS_WRAPPER` / `CLAUDE_CODE_SYNC_SKILLS` / `CLAUDE_CODE_SYNC_PLUGINS` / `CLAUDE_CODE_PLUGIN_CACHE_DIR` / `CLAUDE_CODE_PLUGIN_SEED_DIR`）、`CLAUDE_AX_` で始まる screen reader 系、`CLAUDE_CODE_USER_DIALOG_TIMEOUT_MS`、`CLAUDE_CODE_DISABLE_ATTACHMENTS`、`CLAUDE_CODE_DISABLE_FILE_MENTIONS` も挙げる（dialog timer と `CLAUDE_CODE_DISABLE_ATTACHMENTS` は v2.1.290 から）。詳細は公式の [すべての設定（日本語版）](https://code.claude.com/docs/ja/settings-reference) | — |
 | **`ANTHROPIC_CUSTOM_HEADERS` の承認必須化** | managed / project settings 由来で credential・org/tenant・routing・API 挙動系ヘッダ（`Authorization`、`Host` 等）を設定する場合は承認が必要 | v2.1.251 |
 | **sandbox を弱める server-managed settings の承認必須化** | TLS 終端 / 独自プロキシ経由 / 資格情報注入 / sandbox 分離の弱体化を行う設定は適用前に承認が必要 | v2.1.251 |
 | **ワイルドカード先置きの Bash allow ルールに起動時警告** | 例 `Bash(git * main)` のようにサブコマンドより前にワイルドカードを置くと、オプション挿入も一致してしまうため警告が出る | v2.1.246 |
 | **`permissions.blockReadsOutsideWorkingDirectories`** | `true` にすると、`bypassPermissions` を含む全 permission mode で Read / Grep / Glob / LSP による working directories 外の読み取りを拒否する（ClaudeCode 自身が要る skills・plugins・`~/.claude/CLAUDE.md` 等は読める。シェルコマンドは別扱い）。どの設定ファイルの `true` も効くため、リポジトリ側から ON にはできるが解除はできない。auto mode では working directories 外の初回読み取り前に 4 択のプロンプトが出て、「以後ブロック」を選ぶとこのキーが user settings に `true` で書かれる（`-p` と background セッションではプロンプトは出ない）。**2026-10-11 更新**: 以前は「CHANGELOG v2.1.257 のみが一次情報」としていたが、現行の [settings-reference](https://code.claude.com/docs/en/settings-reference#permissions-blockreadsoutsideworkingdirectories) / [permissions](https://code.claude.com/docs/en/permissions) / [permission-modes](https://code.claude.com/docs/en/permission-modes) に掲載された | v2.1.257 |
-| **`--restricted` / `CLAUDE_CODE_RESTRICTED=1`** | 実行系ツールと `WebFetch` を除去し、ファイルツールを working directories 内に限定、**user / project / local settings を読まず** `bypassPermissions` を拒否する制限モード。詳細は [config-files.md](config-files.md) | v2.1.248 |
+| **`--restricted` / `CLAUDE_CODE_RESTRICTED=1`** | 実行系ツールと `WebFetch` を除去し、ファイルツールを working directories 内に限定、**user / project / local settings を読まず** `bypassPermissions` を拒否する制限モード。詳細は公式の [CLI リファレンス（日本語版）](https://code.claude.com/docs/ja/cli-reference) | v2.1.248 |
 
 出典: [Permission modes](https://code.claude.com/docs/en/permission-modes) / [Configure auto mode](https://code.claude.com/docs/en/auto-mode-config) / [Settings reference](https://code.claude.com/docs/en/settings-reference) / [CLI reference](https://code.claude.com/docs/en/cli-reference) / CHANGELOG v2.1.246〜v2.1.258
 

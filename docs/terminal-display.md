@@ -125,7 +125,7 @@ claude --plugin-dir <splash のディレクトリ>
 
 ### mod を入れる前に確かめること
 
-mod はサンドボックスの外で、自分の権限のまま動くコードである。入れる前に `claude plugin validate <ディレクトリ>` で、扱うイベント（`hooks:`）と呼び出す API（`calls:`）を一覧できる。信頼モデル・確かめ方・止め方は [mods ガイド](mods.md) の「[2. 信頼モデルと権限](mods.md#2-信頼モデルと権限)」と「[5.2 止め方](mods.md#52-止め方)」にまとめてある。
+mod はサンドボックスの外で、自分の権限のまま動くコードである。入れる前に `claude plugin validate <ディレクトリ>` で、扱うイベント（`hooks:`）と呼び出す API（`calls:`）を一覧できる。信頼モデル・確かめ方・止め方は、公式の [Mods の概要（日本語版）](https://code.claude.com/docs/ja/plugins/mods/overview) の「[mod を信頼するかどうかを判断する](https://code.claude.com/docs/ja/plugins/mods/overview#decide-whether-to-trust-a-mod)」と「[mod をオンまたはオフにする](https://code.claude.com/docs/ja/plugins/mods/overview#turn-mods-on-or-off)」にある。
 
 splash の一覧は次の 2 行だけで、返答を描き直す以外のことはしない。
 
@@ -166,7 +166,7 @@ Zed で Claude Code を使う方法は 2 つあり、mod の効き方が違う�
 | 使い方 | splash の色 | 理由 |
 |---|---|---|
 | Zed の統合ターミナルで `claude` を起動する | 付く（公式の表による。Zed での表示は未確認） | 公式の表で、エディタの統合ターミナルは mod の描画が出る場所に入っている |
-| エージェントパネル（外部エージェント、ACP） | 付かないと見られる（未確認） | 返答は Zed が自分で描く。公式の「mod が動く場所」の表に Zed（ACP）の行は無く、描画が出ると書かれているのは端末・Desktop・VS Code 拡張だけである（[mods ガイド](mods.md) の「mod が動く場所」も未確認として扱っている） |
+| エージェントパネル（外部エージェント、ACP） | 付かないと見られる（未確認） | 返答は Zed が自分で描く。公式の「[mod が実行される場所（日本語版）](https://code.claude.com/docs/ja/plugins/mods/overview#where-mods-run)」の表に Zed（ACP）の行は無く、描画が出ると書かれているのは端末・Desktop・VS Code 拡張だけである |
 
 統合ターミナルで tmux を起動しないなら、`CLAUDE_CODE_TMUX_TRUECOLOR` は要らない。統合ターミナルの中で tmux を使うなら、§4 の 2 つの設定が要る（Zed の統合ターミナルでの表示は、本書の時点では未確認）。
 

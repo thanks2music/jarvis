@@ -111,7 +111,7 @@ Claude Code の security guidance plugin は、レビューを書いた Claude �
 | 観点の決め方 | 実行する人ごと | workflow の `prompt` に書き、リポジトリで揃える |
 | 実行する環境 | 開発者のマシン | GitHub Actions の runner。手元の設定に左右されない |
 
-レビュー手段ごとの起動・課金・設定の違いは [code-review.md §9](code-review.md#9-3-つのレビュー手段の比較) にまとめてある。
+レビュー手段ごとの起動・課金・設定の違いは、公式の [Code Review（日本語版）の比較表](https://code.claude.com/docs/ja/code-review#compare-ways-to-get-a-review) にある。
 
 公式の [Best practices](https://code.claude.com/docs/en/best-practices#deterministic-and-non-deterministic-instructions) は、Claude が判断して行うこと（non-deterministic）と、仕組みが必ず実行すること（deterministic）を分けて整理している。「終わったかどうか」の行では、`/code-review` が前者、CI が後者に入っている。
 
@@ -180,6 +180,6 @@ A. 見合うかはチームとリポジトリによる。判断の材料とし�
 ## 関連ドキュメント
 
 - [GitHub Actions で Claude Code レビュー BOT を設定する](github-actions-claude-code-review.md) — 本リポジトリの workflow の全文と設定手順
-- [マネージド Code Review](code-review.md) — Team / Enterprise 向けのマネージド版と、3 つのレビュー手段の比較（§9）
+- [公式の Code Review（日本語版）](https://code.claude.com/docs/ja/code-review) — Team / Enterprise 向けのマネージド版と、レビュー手段の比較
 - [ハーネス設計ガイド](harness.md) — 自己評価の甘さ（§3.2）と、観点を絞った複数のレビュアー（§4.11）
 - [ClaudeCode のベストプラクティス](best-practices.md) — Writer / Reviewer パターン
