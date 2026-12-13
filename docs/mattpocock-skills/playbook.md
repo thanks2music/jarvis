@@ -185,4 +185,4 @@ skill は 2 種類ある（[Skills の公式 docs](https://code.claude.com/docs/
 
 - 同名の skill があるとき、`implement` が内部で呼ぶ `code-review` がどれに解決されるか
 
-- 関連: [skill の一覧](README.md) / [Matt Pocock の AI コーディング環境](../matt-pocock-dev-environment.md) / [Skills ガイド](../skills.md)
+- 関連: [skill の一覧](README.md) / [Matt Pocock の AI コーディング環境](../matt-pocock-dev-environment.md) / [公式の Skills（日本語版）](https://code.claude.com/docs/ja/skills)

@@ -433,7 +433,7 @@ Lovable / Replit / Base44 / Gamma / Wix / Adobe / Canva / Miro / Vercel は、�
 | [デザイントークン](design-tokens.md) | トークンの**概念と規格**、正本の置き場所の設計 |
 | [デザインワークフロー](design-workflow.md) | 「どのツールをいつ使うか」の**選択指針**、外部ツールの採否基準、**ロゴ・ブランドアセットの作り方** |
 | [使用ツールスタック](tool-stack.md) | 「何を導入済みか」の棚卸し |
-| [スラッシュコマンド](slash-commands.md) | `/design` / `/design-sync` / `/design-login` の**コマンド定義** |
+| [公式のコマンド一覧（日本語版）](https://code.claude.com/docs/ja/commands) | `/design` / `/design-sync` / `/design-login` の**コマンド定義**（公式） |
 
 ---
 
@@ -482,7 +482,7 @@ Lovable / Replit / Base44 / Gamma / Wix / Adobe / Canva / Miro / Vercel は、�
 - **Figma MCP の Code Connect に固有のプラン要件**。Rate limits & access には Code Connect 固有のプラン条件の記載がない（`add_code_connect_map` がレート制限の対象外である旨のみ）
 - **Make kits の全有料プラン展開日**。公式ヘルプはプラン条件（有料プランの Full シート）のみを記載している
 - **`claude.ai/design` 閉鎖後の `/design-sync` と `claude_design` MCP の行き先**。commands ページは 2026-11-01 時点でも `claude.ai/design` へリンクしており、閉鎖後の送り先を明記した公式記述が無い（§2.5）
-- **`generate_image` で選べるモデルの一覧**。公式ドキュメントに無く、出典の URL が無いため `claude-docs-sync` でも追えない（§4.4）
+- **`generate_image` で選べるモデルの一覧**。公式ドキュメントに無く、出典の URL が無いため、公式 docs の更新を追う `claude-whats-new` スキルでも追えない（§4.4）
 - **CMEK を有効にした組織で、Claude Code から Design テンプレートが使えるか**。公式記事は Artifacts の CMEK 対応を告げるが、Claude Code の Artifacts ページは CMEK 無効を条件に挙げたまま（§2.5）
 
-- 関連: `docs/design-tokens.md` / `docs/design-workflow.md` / `docs/slash-commands.md`
+- 関連: `docs/design-tokens.md` / `docs/design-workflow.md` / [公式のコマンド一覧（日本語版）](https://code.claude.com/docs/ja/commands)

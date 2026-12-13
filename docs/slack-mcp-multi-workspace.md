@@ -28,7 +28,7 @@ claude.ai Slack · ○ hidden — same URL as your server 'plugin:slack:slack'
   To use this connector instead, disable the plugin server in /plugin
 ```
 
-- 接続先の URL は末尾の `/mcp` の有無だけ違うが、同じサーバーとして扱われた。[mcp-setup.md](mcp-setup.md#同じサーバーが複数の場所にあるとき) にまとめた docs の説明では、パスが違えば別のサーバーになるはずであり、食い違っている
+- 接続先の URL は末尾の `/mcp` の有無だけ違うが、同じサーバーとして扱われた。公式の [MCP（日本語版）の「スコープの階層と優先順位」](https://code.claude.com/docs/ja/mcp#scope-hierarchy-and-precedence) の説明では、パスが違えば別のサーバーになるはずであり、食い違っている
 - このとき plugin のツール（`mcp__plugin_slack_slack__*`）は使え、plugin がつないだワークスペースのユーザー情報を読めた。mcp-setup.md の「[plugin と connector が同じ URL だと両方とも使えなくなる](mcp-setup.md#plugin-と-connector-が同じ-url-だと両方とも使えなくなる)」（2026-11-07、Figma と Notion で実測）とは違い、docs どおり plugin が優先された
 - 同じ connector に別の名前を付けて 2 つ目として足しても、同じ URL なので重複として外れる見込みである（docs: "It matches plugins and connectors by endpoint"）。試していない
 

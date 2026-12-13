@@ -21,37 +21,29 @@ Keeping up with every advancement in the rapidly evolving LLM/AI landscape isn't
 
 ## Documentation
 
+Official explanations of Claude Code features are left to the [official Japanese docs](https://code.claude.com/docs/ja). The docs here hold only the owner's judgment, measurements, and operations.
+
 | Document | Description |
 |----------|-------------|
 | [Tool Stack](docs/tool-stack.md) | AI agents, MCP servers, and other tools in use |
 | [Design Workflow](docs/design-workflow.md) | Which design tool to use when — Claude Design, Figma MCP, and design skills — plus adoption criteria for third-party design tools and how to make logos and brand assets |
 | [AI Design Tools](docs/ai-design-tools.md) | Specs and current state of AI design tools — Claude Design (primary), Figma Make / Figma MCP (secondary), v0, Google Stitch — plus step-by-step `/design-sync` usage with Claude Code |
 | [Design Tokens](docs/design-tokens.md) | Design tokens from first principles — the DTCG 2025.10 stable spec, where to put the source of truth (Figma / code + registry / neutral JSON), and how each AI tool ingests a design system |
-| [ClaudeCode Configuration Files](docs/config-files.md) | 6 JSON config files — purpose, scope, precedence, and reference table |
-| [Claude Desktop Configuration](docs/claude-desktop.md) | `claude_desktop_config.json` details and differences from ClaudeCode |
-| [MCP Server Setup Guide](docs/mcp-setup.md) | `claude mcp add` syntax, JSON-to-CLI conversion, scope usage and precedence, and the plugin vs claude.ai connector duplicate that hides plugin tools in sessions |
+| [MCP Server Setup Guide](docs/mcp-setup.md) | Converting JSON MCP configs to `claude mcp add`, and the measured plugin vs claude.ai connector duplicate that hides both in sessions |
 | [Slack MCP with Multiple Workspaces](docs/slack-mcp-multi-workspace.md) | Using a work and a personal Slack workspace from Claude Code — why the plugin and the claude.ai connector cannot run in one session, and how to pick a workspace per project |
 | [Figma MCP Auth & Account Switching](docs/figma-mcp.md) | How the official Figma plugin's MCP server signs in (OAuth), which files it can read, how to check the signed-in account, and how to switch Figma accounts |
-| [ClaudeCode Slash Commands Guide](docs/slash-commands.md) | Built-in commands and bundled skills — context management, session control, and productivity workflows |
-| [ClaudeCode Skills Guide](docs/skills.md) | Skills overview — prerequisites, usage, frontmatter, patterns, and tips |
-| [Skills Progressive Disclosure](docs/skills-progressive-disclosure.md) | How skills load context on demand — progressive disclosure design and reference splitting |
-| [ClaudeCode Plugins Guide](docs/plugins.md) | Plugins overview — structure, plugin.json, marketplace, installation, updates, and tips |
-| [ClaudeCode Mods Guide](docs/mods.md) | Mods (function hooks shipped in plugins) — how they intercept Claude Code events, the trust model, built-in mods, and how to stop or manage them |
-| [ClaudeCode SubAgents Guide](docs/sub-agents.md) | SubAgents overview — built-in agents, custom creation, practical patterns, and tips |
-| [Claude Projects](docs/claude-projects.md) | Claude Projects — a coordinator that runs parallel threads as cloud sessions; what each thread loads, defaults, availability, and how it compares with subagents and dynamic workflows |
-| [ClaudeCode Hooks Guide](docs/hooks.md) | Hooks overview — lifecycle events, configuration structure, hookSpecificOutput, and deterministic automation |
+| [Skills Progressive Disclosure](docs/skills-progressive-disclosure.md) | When to split a skill into references — thresholds for Japanese text, a decision flow, and the report-session example |
+| [ClaudeCode SubAgents Guide](docs/sub-agents.md) | How this setup runs subagents: the flat-parallel policy and the JARVIS plugin's parallel dispatch |
 | [Harness Design Guide](docs/harness.md) | Anthropic's "agentic harness" design — multi-agent generator/evaluator pattern, sprint contracts, and Claude Code applications |
-| [ClaudeCode Best Practices](docs/best-practices.md) | Best practices based on official documentation (kept fresh via the claude-docs-sync skill) |
-| [Memory (CLAUDE.md) Guide](docs/memory.md) | Memory system — CLAUDE.md hierarchy, auto-memory, imports, and context management |
-| [Session History & `--resume`](docs/session-history.md) | The session JSONL store, how `--resume` matches sessions by `cwd`, the safe project-directory rename procedure, and Zed/ACP session visibility |
-| [Claude Tag (Slack)](docs/claude-tag.md) | The organization-shared `@Claude` in Slack — which Claude Code config carries over (`CLAUDE.md`, `.claude/rules/`, `.claude/skills/`) and which does not (repository hooks, `.mcp.json`, effort, local settings), the session/sandbox model, per-scope permissions, and usage-based billing |
+| [ClaudeCode Best Practices](docs/best-practices.md) | Best practices based on official documentation, with the owner's judgment (updates are proposed by the `claude-whats-new` skill and applied only after approval) |
+| [Memory (CLAUDE.md) Guide](docs/memory.md) | Memory notes from practice: the symlink and 4-hop limits, the measured import savings, and how JARVIS routes memories |
+| [Session History & `--resume`](docs/session-history.md) | What was verified about the session JSONL store and `--resume`, and the runbook for renaming a project directory safely |
 | [GitHub Actions Claude Code Review](docs/github-actions-claude-code-review.md) | Setting up the claude[bot] PR review action — the two-layer permission model, copy-paste workflow, troubleshooting, and the `/setup-github-claude-code-review` skill |
-| [Managed Code Review](docs/code-review.md) | Anthropic-hosted PR review for Team / Enterprise (GA 2026-10-15) — setup, review levels, REVIEW.md / CLAUDE.md, billing, and how it compares with local `/code-review` and the GitHub Action |
 | [Why Claude Reviews Claude's Code](docs/why-ai-review-ai-code.md) | Why code written with Claude locally still gets a `claude[bot]` review in CI — what each Claude can see, self-evaluation bias, what CI adds over local `/code-review`, examples from this repository, and the limits |
-| [Zed Editor Guide](docs/zed.md) | Using Zed as the ACP host for Claude Code — core usage, recommended shortcuts, dev workflow, and parallel agents across projects |
+| [Zed Editor Guide](docs/zed.md) | Using Zed as the ACP host for Claude Code — recommended shortcuts, dev workflow, and parallel agents across projects |
 | [Zed Shortcuts Cheatsheet](docs/zed-shortcuts.md) | Personal cheatsheet for the customized `keymap.json` — multi-project navigation, focus flow, mnemonics, and troubleshooting |
 | [Terminal Display Readability](docs/terminal-display.md) | Why Claude Code replies render in one color, themes vs. mods, coloring replies with the `splash` mod, tmux truecolor, and the Zed agent panel |
-| [Model Comparison & Plan Limits](docs/model-comparison.md) | Per-token pricing, tokenizer generations, thinking overhead, and weekly-limit consumption for Fable 5.1 / Opus 5.5 / Sonnet 5.5 / Haiku 5.5 (with the previous Fable 5 / Opus 5 / Sonnet 5 / Haiku 4.5 generation kept for comparison), effort defaults, and the Fable 5 promotional access that ended 2026-07-19 |
+| [Model Comparison & Plan Limits](docs/model-comparison.md) | Why weekly limits drain faster on some models (an estimate), model selection guidance, and what to do after a promotion ends |
 | [LLM API Pricing Comparison](docs/llm-api-pricing-comparison.md) | Cross-vendor API pricing and specs for Anthropic / OpenAI / Google — unit prices, caching and batch discounts, long-context surcharges, tokenizer generation gaps, and image-token formulas |
 | [Remote Work & Async Communication](docs/remote-async-communication.md) | Practices for making asynchronous communication actually work on a small remote team — sync/async decision criteria, the reaction-vs-reply boundary, response-time norms, a by-team-size adoption ladder, and failure patterns, sourced from GitLab / Doist / Microsoft / Buffer primary material |
 | [Programming Language Trends](docs/programming-language-trends.md) | Where to check programming-language popularity — Languish, GitHut 2.0, Google Trends, TIOBE, PYPL, RedMonk, IEEE Spectrum, GitHub Octoverse, Stack Overflow Survey, and JetBrains — what each one actually measures, with screenshots and caveats |
@@ -88,37 +80,29 @@ LLM/AI の進化すべてに追従するのは現実的に難しい。しかし�
 
 ## ドキュメント
 
+Claude Code の機能の公式な解説は [公式の日本語版ドキュメント](https://code.claude.com/docs/ja) に任せる。ここに置くのは、自分の判断・実測・運用の記録だけである。
+
 | ドキュメント | 内容 |
 |------------|------|
 | [使用ツールスタック](docs/tool-stack.md) | AI エージェント・MCP サーバーなど使用ツール一覧 |
 | [デザインワークフロー](docs/design-workflow.md) | デザインツールの使い分け — Claude Design・Figma MCP・各種スキル — と外部デザインツールの採否基準、ロゴ・ブランドアセットの作り方 |
 | [AI デザイン制作ツール](docs/ai-design-tools.md) | AI デザインツールの仕様と現在地 — Claude Design（主）・Figma Make / Figma MCP（次点）・v0・Google Stitch — と Claude Code との `/design-sync` 実践手順 |
 | [デザイントークン](docs/design-tokens.md) | デザイントークンの概念と規格 — DTCG 2025.10 安定版・正本をどこに置くか（Figma / コード + registry / 中立 JSON）・各 AI ツールへの渡し方 |
-| [ClaudeCode の設定ファイル一覧と役割](docs/config-files.md) | 6 つの JSON 設定ファイルの目的・スコープ・優先順位・対応表 |
-| [Claude Desktop の設定ファイル](docs/claude-desktop.md) | `claude_desktop_config.json` の詳細と ClaudeCode との違い |
-| [MCP サーバーの追加方法ガイド](docs/mcp-setup.md) | `claude mcp add` の構文・JSON からの変換方法・スコープの使い分けと優先順位・plugin と claude.ai の connector の重複でセッションから plugin のツールが消える問題 |
+| [MCP サーバーの追加方法ガイド](docs/mcp-setup.md) | JSON の MCP 設定を `claude mcp add` に変換する手順と、plugin と claude.ai の connector の重複で両方が使えなくなる問題（実測） |
 | [Slack の MCP で複数のワークスペースを使い分ける](docs/slack-mcp-multi-workspace.md) | 仕事用と個人用の Slack を ClaudeCode から使う手順 — plugin と claude.ai の connector を 1 つのセッションで併用できない理由と、プロジェクトごとにワークスペースを分ける方法 |
 | [Figma MCP の認証とアカウント切り替え](docs/figma-mcp.md) | 公式 Figma plugin の MCP の認証方式（OAuth）・読めるファイル・サインイン中のアカウントの確かめ方・アカウントの切り替え手順 |
-| [ClaudeCode スラッシュコマンドガイド](docs/slash-commands.md) | 組み込みコマンド・バンドルスキル — コンテキスト管理・セッション制御・生産性ワークフロー |
-| [ClaudeCode Skills ガイド](docs/skills.md) | Skills の全容 — 前提知識・使い方・frontmatter・設計パターン・Tips |
-| [Skills の段階的開示](docs/skills-progressive-disclosure.md) | Skills が必要な時だけコンテキストを読み込む仕組み — progressive disclosure 設計とリファレンス分割 |
-| [ClaudeCode Plugins ガイド](docs/plugins.md) | Plugins の全容 — 構造・plugin.json・マーケットプレイス・インストール・アップデート・Tips |
-| [ClaudeCode Mods ガイド](docs/mods.md) | Mods（plugin に入れる関数 hook）— Claude Code のイベントへの割り込み方・信頼モデル・組込み mod・止め方と組織での管理 |
-| [ClaudeCode SubAgents ガイド](docs/sub-agents.md) | SubAgents の全容 — 組み込みエージェント・カスタム作成・実践パターン・Tips |
-| [Claude Projects](docs/claude-projects.md) | Claude Projects — coordinator が並列 thread（cloud session）を回す仕組み・thread が読む設定・既定値・提供範囲・subagent / dynamic workflows との違い |
-| [ClaudeCode Hooks ガイド](docs/hooks.md) | Hooks の全容 — ライフサイクルイベント・設定構造・hookSpecificOutput・決定論的な自動実行 |
+| [Skills の段階的開示](docs/skills-progressive-disclosure.md) | skill を references に分ける判断 — 日本語での目安・判断フロー・report-session の実践例 |
+| [ClaudeCode SubAgents ガイド](docs/sub-agents.md) | SubAgent の運用 — フラット並列の方針と、JARVIS Plugin による並列ディスパッチ |
 | [ハーネス設計ガイド](docs/harness.md) | Anthropic 提唱の「agentic harness」— マルチエージェントの生成器/評価器パターン・スプリント契約・ClaudeCode への応用 |
-| [ClaudeCode のベストプラクティス](docs/best-practices.md) | 公式ドキュメントに基づくベストプラクティス（claude-docs-sync スキルで鮮度を維持） |
-| [メモリ（CLAUDE.md）ガイド](docs/memory.md) | メモリシステム — CLAUDE.md の階層・auto-memory・インポート・コンテキスト管理 |
-| [セッション履歴と `--resume`](docs/session-history.md) | セッション JSONL ストア・`--resume` が `cwd` で突合する仕組み・プロジェクトディレクトリの安全なリネーム手順・Zed/ACP セッションの可視性 |
-| [Claude Tag（Slack）](docs/claude-tag.md) | Slack 上で動く組織共有の `@Claude` — 継承される ClaudeCode 設定（`CLAUDE.md`・`.claude/rules/`・`.claude/skills/`）と継承されないもの（リポジトリの hooks・`.mcp.json`・effort・ローカル設定）・セッション / sandbox モデル・スコープ単位の権限・従量課金 |
+| [ClaudeCode のベストプラクティス](docs/best-practices.md) | 公式ドキュメントに基づくベストプラクティスと自分の判断（更新は `claude-whats-new` スキルが提案し、承認したものだけ反映する） |
+| [メモリ（CLAUDE.md）ガイド](docs/memory.md) | メモリの運用 — symlink と 4 hops の制約、インポートの節約の実測、JARVIS の振り分け |
+| [セッション履歴と `--resume`](docs/session-history.md) | セッション JSONL ストアと `--resume` について実機で確かめたこと・プロジェクトディレクトリの安全なリネーム手順 |
 | [GitHub Actions Claude Code レビュー設定](docs/github-actions-claude-code-review.md) | claude[bot] による PR 自動レビューの設定 — 2 層の権限モデル・コピペ用 workflow・トラブルシュート・`/setup-github-claude-code-review` スキル |
-| [マネージド Code Review](docs/code-review.md) | Team / Enterprise 向けの Anthropic ホスト型 PR レビュー（2026-10-15 GA）— 有効化・review level・REVIEW.md / CLAUDE.md・課金、ローカル `/code-review` や GitHub Actions 版との比較 |
 | [Claude で書いたコードを、なぜ Claude にレビューさせるのか](docs/why-ai-review-ai-code.md) | ローカルの Claude で書いたコードを CI の `claude[bot]` にレビューさせる理由 — 2 つの Claude が持つ情報の違い・自己評価の甘さ・ローカルの `/code-review` に対して CI が足すもの・本リポジトリでの実例・限界 |
-| [Zed エディタ活用ガイド](docs/zed.md) | Claude Code の ACP ホストとしての Zed — 主要な使い方・推奨ショートカット・開発ワークフロー・複数プロジェクトの Parallel Agents |
+| [Zed エディタ活用ガイド](docs/zed.md) | Claude Code の ACP ホストとしての Zed — 推奨ショートカット・開発ワークフロー・複数プロジェクトの Parallel Agents |
 | [Zed ショートカット・チートシート](docs/zed-shortcuts.md) | カスタム `keymap.json` の個人用速習ガイド — 複数プロジェクト運用・フォーカス移動・記憶の補助・トラブルシュート |
 | [端末での表示を見やすくする](docs/terminal-display.md) | 返答が白一色になる理由、テーマと mod の違い、`splash` mod による返答の色分け、tmux の truecolor、Zed のエージェントパネル |
-| [モデル比較とプラン制限](docs/model-comparison.md) | Fable 5.1 / Opus 5.5 / Sonnet 5.5 / Haiku 5.5（比較用に前世代の Fable 5 / Opus 5 / Sonnet 5 / Haiku 4.5 も残す）の per-token 料金・tokenizer 世代差・思考トークンオーバーヘッド・weekly limit 消費速度・既定 effort + 2026-07-19 に終了した Fable 5 プロモーショナルアクセス解説 |
+| [モデル比較とプラン制限](docs/model-comparison.md) | モデルによって weekly limit の消費が速い理由の見立て・モデル選択の指針・プロモーション終了後の運用 |
 | [LLM API 料金・スペック比較](docs/llm-api-pricing-comparison.md) | Anthropic / OpenAI / Google の API 料金横断比較 — 単価・キャッシュ / Batch 割引・長コンテキスト割増・tokenizer 世代差・画像トークン換算式 |
 | [リモートワークと非同期コミュニケーション](docs/remote-async-communication.md) | 少人数リモートチームで非同期を機能させる実践集 — 同期 / 非同期の判断基準・リアクションと返信の境界・返信期待時間・チーム規模別の導入段階・失敗パターン（GitLab / Doist / Microsoft / Buffer の一次情報ベース） |
 | [プログラミング言語の人気トレンドの調べ方](docs/programming-language-trends.md) | 言語の人気度を確認できるサイトとレポート — Languish・GitHut 2.0・Google Trends・TIOBE・PYPL・RedMonk・IEEE Spectrum・GitHub Octoverse・Stack Overflow Survey・JetBrains — が何を測っているか、スクリーンショットと読むときの注意 |

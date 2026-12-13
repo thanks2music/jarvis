@@ -371,7 +371,7 @@ Anthropic はリセットを次のように説明している。
 > - fallback は **biology → Opus 5 / cybersecurity → Opus 4.8**（Fable 5 と同じ）
 > - ⚠️ **無人長時間ループで Fable を既定にしない**: プラン・シート次第で usage credits 課金になり、interactive では同意プロンプトが出る。**Remote Control / background session / agent team では `dialogExpiry`（既定 5 分）でターンが打ち切られる**ため、サイレントな停止要因になる
 >
-> 出典: [Model configuration](https://code.claude.com/docs/en/model-config) / [model-comparison.md](model-comparison.md)
+> 出典: [Model configuration](https://code.claude.com/docs/en/model-config)
 
 > **Opus 5 での補足（2026-07-24 リリース、最重要）**: Opus 5 はハーネス設計の前提を 2 つの意味で変えた。
 >
@@ -385,7 +385,7 @@ Anthropic はリセットを次のように説明している。
 > | 独立した adversarial reviewer（fresh context・別視点） | **有効**（自己評価バイアス（3.2）は依然として残る） |
 > | 決定論的な referee（compiler / test / behavioral diff） | **最も有効**（4.4 参照） |
 >
-> **3. 委任が過剰になる**。Opus 4.7 は「subagent spawn が控えめ」だったが、Opus 5 は逆に**委任しすぎる**。公式推奨は「大規模かつ真に独立・並列化可能な作業のみ委任。数回の tool call で終わる作業は委任しない。**自分の作業の verify / double-check に subagent を使わない**。1 体で足りるなら 1 体」。ハーネス側では **明示的な委任基準か決定論的な spawn 上限**（`CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` 等、[sub-agents.md](sub-agents.md) 参照）を置いて抑える。
+> **3. 委任が過剰になる**。Opus 4.7 は「subagent spawn が控えめ」だったが、Opus 5 は逆に**委任しすぎる**。公式推奨は「大規模かつ真に独立・並列化可能な作業のみ委任。数回の tool call で終わる作業は委任しない。**自分の作業の verify / double-check に subagent を使わない**。1 体で足りるなら 1 体」。ハーネス側では **明示的な委任基準か決定論的な spawn 上限**（`CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` 等、公式の [サブエージェント（日本語版）](https://code.claude.com/docs/ja/sub-agents)参照）を置いて抑える。
 >
 > **4. 応答と成果物が長くなる**。effort を下げても可視応答は短くならないため、**長さは明示プロンプトで制御**する。ディスクに書く成果物も冗長になりやすいので「filler / redundant summary / boilerplate で埋めない」旨を指示に含める。進捗 narration も増えるため cadence を明示指定する。
 >
@@ -399,7 +399,7 @@ Anthropic はリセットを次のように説明している。
 >
 > （2026-09-03 時点の記述・履歴。解決順と既定値は上の 2026-10-11 更新が正）⚠️ **2026-09-03 訂正: 「旧モデルの effort が黙って持ち越される」という記述は現行仕様と合わない。** v2.1.251 以降、effort は **モデルごとに `modelSettings.<model>.effortLevel` に保存**されるため、モデルを切り替えても旧モデルの値は引き継がれない。解決順は ①明示指定（`CLAUDE_CODE_EFFORT_LEVEL` / `--effort` / `/effort`）→ ②**model-default hold（Fable 5 / Opus 4.8 / Opus 4.7 のみ。Opus 5 と Fable 5.1 は持たない）** → ③設定（モデル別の保存値 or `effortLevel` キー）→ ④モデル既定（一律 `high`、**Opus 4.7 のみ `xhigh`**）である。「持ち越される」のは **`effortLevel` キーを使っている場合に限られる**。
 >
-> （旧記述・履歴）加えて **Opus 5 には model-default hold が無く、旧モデルで設定した effort（例 `xhigh`）が黙って持ち越される**。ハーネスを移行する際は effort sweep をやり直す（[model-comparison.md](model-comparison.md) §6.3）。
+> （旧記述・履歴）加えて **Opus 5 には model-default hold が無く、旧モデルで設定した effort（例 `xhigh`）が黙って持ち越される**。ハーネスを移行する際は effort sweep をやり直す（公式の [モデル設定（日本語版）](https://code.claude.com/docs/ja/model-config)）。
 >
 > 出典: [Introducing Claude Opus 5](https://www.anthropic.com/news/claude-opus-5) / [Prompting Claude Opus 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5) / [Effort](https://platform.claude.com/docs/en/build-with-claude/effort) / [Model configuration](https://code.claude.com/docs/en/model-config#adjust-effort-level)
 
@@ -527,7 +527,7 @@ dynamic workflows と subagent には以下のハード制約がある。設計�
 | 1 run の総 agent 数 | 1,000（暴走ループのバックストップ） |
 | 1 回の `parallel()` / `pipeline()` に渡せる item 数 | 4,096（超過は明示エラー。サイレント切り捨てではない） |
 | large workflow 警告 | 25 agent または 150 万トークン超（v2.1.219 以降は size guideline 設定値で置換） |
-| subagent の concurrent / depth | **20 / 3**（**per-session の 200 上限は v2.1.224 で撤廃された**。[sub-agents.md](sub-agents.md) 参照。**`ultracode` セッションは concurrent 20 の制約を免除される**） |
+| subagent の concurrent / depth | 既定で **20 以上 / 3**（`CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` / `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` で変えられる。**per-session の 200 上限は v2.1.224 で撤廃された**。公式の [サブエージェント（日本語版）](https://code.claude.com/docs/ja/sub-agents)参照。**`ultracode` セッションは concurrent 20 の制約を免除される**） |
 | workflow subagent の permission mode | ⚠️ **2026-09-03 訂正: 「常に `acceptEdits`」ではない。** workflow が spawn する subagent は**あなたの permission rules を使い、permission mode は subagent の通常ルールで決まる**（未指定なら親会話のモードを継承）。親が auto mode なら frontmatter の `permissionMode` は無視され classifier が評価する。親が `bypassPermissions` / `acceptEdits` ならそれが優先し、上書きできない |
 | 保存先 | `.claude/workflows/` と `~/.claude/workflows/`（plugin 配布は `workflows/`） |
 
@@ -652,7 +652,7 @@ Anthropic 自社の SDLC セキュリティ運用の記事だが、**Evaluator �
 | **MCP Apps / Tasks が「バージョン付き extensions」に分離** | 機能ごとにバージョンを固定できるため、ハーネスが依存する機能の互換性管理がしやすくなる |
 | 認可が **OAuth 2.0 / OIDC 準拠** へ | Microsoft Entra / Okta 等の既存 IdP と組み合わせやすくなる。長時間実行での再認証運用に影響する |
 
-> **ClaudeCode 側の対応（2026-10-11 更新）**: MCP ページの「MCP client runtimes」節に対応状況が載った。ClaudeCode は v1 runtime（MCP TypeScript SDK 1.x）と v2 runtime（MCP TypeScript SDK 2.0。protocol revision 2026-07-28 に対応）のどちらかで接続する。v2 が既定になるのは、feature flag を取得するセッションでは v2.1.232 以降、取得しないセッション（Bedrock / Claude Platform on AWS / Agent Platform / Foundry、Claude apps gateway、telemetry off など）では v2.1.274 以降である。v2 は各サーバーに新しい revision に対応しているかを問い合わせ、対応していないサーバーには v1 と同じ方法で接続する。新しい revision で接続した channel サーバーは登録しない。**MCP Apps の UI は ClaudeCode では描画されず、ツールはテキストとして呼ばれる**（mcp-apps quickstart に明記）。詳細は [mcp-setup.md](mcp-setup.md) を参照。
+> **ClaudeCode 側の対応（2026-10-11 更新）**: MCP ページの「MCP client runtimes」節に対応状況が載った。ClaudeCode は v1 runtime（MCP TypeScript SDK 1.x）と v2 runtime（MCP TypeScript SDK 2.0。protocol revision 2026-07-28 に対応）のどちらかで接続する。v2 が既定になるのは、feature flag を取得するセッションでは v2.1.232 以降、取得しないセッション（Bedrock / Claude Platform on AWS / Agent Platform / Foundry、Claude apps gateway、telemetry off など）では v2.1.274 以降である。v2 は各サーバーに新しい revision に対応しているかを問い合わせ、対応していないサーバーには v1 と同じ方法で接続する。新しい revision で接続した channel サーバーは登録しない。**MCP Apps の UI は ClaudeCode では描画されず、ツールはテキストとして呼ばれる**（mcp-apps quickstart に明記）。詳細は公式の [MCP（日本語版）](https://code.claude.com/docs/ja/mcp) を参照。
 >
 > 2026-10-11 訂正: 以前は「ClaudeCode 側の対応状況は未確認。公式ブログは rolling out soon と述べるのみ」と書いていた。
 
@@ -660,7 +660,7 @@ Anthropic 自社の SDLC セキュリティ運用の記事だが、**Evaluator �
 
 ### 4.13 auto mode 前提の長時間ループ設計（2026-08）
 
-**auto mode が既定の permission mode になった**。2026-08-14 に Pro / Max / Team プランで既定になり（当時の表記。Max 20x は 2026-10-30 に Ultra へ改称されたため、現行のプラン名では Pro / Max / Ultra / Team にあたる。v2.1.283 未満では、feature flag を取得するセッションのこれらのプランだけが対象）、**v2.1.283 以降は interactive terminal と VS Code 拡張のセッションで、全プラン・全プロバイダが既定 auto** になった（2026-10-11 更新）。版数は [Permission modes](https://code.claude.com/docs/en/permission-modes) の記載に従う。CHANGELOG はこの変更を 2.1.284 の項に載せており 1 版ずれるが、本ガイドは docs の v2.1.283 を採る。`permissions.defaultMode` を設定していればそちらが優先し、HIPAA 構成を適用した組織の対象セッションは Manual（`default`）で始まる（v2.1.285 以降。auto へは切り替えられる）。[best-practices.md](best-practices.md) / [config-files.md](config-files.md) も参照。長時間ループを回す前提条件が変わったため、ハーネス設計の観点で押さえるべき点を整理する。
+**auto mode が既定の permission mode になった**。2026-08-14 に Pro / Max / Team プランで既定になり（当時の表記。Max 20x は 2026-10-30 に Ultra へ改称されたため、現行のプラン名では Pro / Max / Ultra / Team にあたる。v2.1.283 未満では、feature flag を取得するセッションのこれらのプランだけが対象）、**v2.1.283 以降は interactive terminal と VS Code 拡張のセッションで、全プラン・全プロバイダが既定 auto** になった（2026-10-11 更新）。版数は [Permission modes](https://code.claude.com/docs/en/permission-modes) の記載に従う。CHANGELOG はこの変更を 2.1.284 の項に載せており 1 版ずれるが、本ガイドは docs の v2.1.283 を採る。`permissions.defaultMode` を設定していればそちらが優先し、HIPAA 構成を適用した組織の対象セッションは Manual（`default`）で始まる（v2.1.285 以降。auto へは切り替えられる）。[best-practices.md](best-practices.md) / 公式の [権限モード（日本語版）](https://code.claude.com/docs/ja/permission-modes#which-mode-a-session-starts-in) も参照。長時間ループを回す前提条件が変わったため、ハーネス設計の観点で押さえるべき点を整理する。
 
 > ⚠️ **`claude -p` と Agent SDK は、permission mode を指定しなければ常に Manual（`default`）で始まる（v2.1.302 以降。2026-11-01 更新。ハーネス設計上の最重要点）**: feature flag を取得するかどうか、provider が何かに関係なく、mode を指定しない `-p` / Agent SDK の run は Manual で始まる。承認が要る呼び出しは、allow ルール・hook・`canUseTool` callback・`--permission-prompt-tool` で承認しない限り拒否される。auto mode で回すなら `--permission-mode auto`（SDK なら `permissionMode: "auto"` / `permission_mode="auto"`）を明示する。
 >
@@ -714,7 +714,7 @@ Terraform / AWS の直接操作・API の直接変更・クロスリポジトリ
 - **検証を別エージェントに分離している**点が §4.8 / §4.11 の設計と同じ思想である。
 - **patch は必ず人間が `git apply` する**設計で、自動適用しない。「エージェントは提案まで、適用は人間」という境界の引き方の実例として参考になる。
 - 出力は `CLAUDE-SECURITY-<timestamp>/` に書き出される。前提は、`PATH` 上の `python3` が 3.9 以降であること（標準ライブラリのみ使う）、dynamic workflows が使えること（v2.1.154+。有料プラン・Anthropic API・third-party provider が対象で、Pro は `/config` で有効化）、change scan と patch 生成には Git が要ること（2026-10-11 訂正: 以前は「python3 3.9.6+」と書いていたが、現行 docs は 3.9 以降とし、Git も前提に挙げる）。
-- 詳細は [plugins.md](plugins.md) を参照。
+- 詳細は公式の [コードベースの脆弱性をスキャンする（日本語版）](https://code.claude.com/docs/ja/claude-security) を参照。
 
 ---
 
@@ -722,7 +722,7 @@ Terraform / AWS の直接操作・API の直接変更・クロスリポジトリ
 
 **`/workflow-authoring` bundled skill（v2.1.248〜）**: 保存済み workflow の `.js` を編集する前に、このスキルを実行して**スクリプト作成リファレンスをロードすることが公式推奨**である。本リポジトリで workflow を書く際は先に呼ぶ。
 
-**`defaultMode` のスコープ制約**: `.claude/settings.json` / `.claude/settings.local.json` に `"auto"` を書いても無効で、**その場合 `~/.claude/settings.json` の `defaultMode` も使われず built-in default になる**。**`"bypassPermissions"` も同 2 ファイルでは無効**で、セッションは Manual で開始する。組織側で auto mode を選択させないキーは **`permissions.disableAutoMode: "disable"`**。詳細は [config-files.md](config-files.md)。
+**`defaultMode` のスコープ制約**: `.claude/settings.json` / `.claude/settings.local.json` に `"auto"` を書いても無効で、**その場合 `~/.claude/settings.json` の `defaultMode` も使われず built-in default になる**。**`"bypassPermissions"` も同 2 ファイルでは無効**で、セッションは Manual で開始する。組織側で auto mode を選択させないキーは **`permissions.disableAutoMode: "disable"`**。詳細は公式の [権限モード（日本語版）](https://code.claude.com/docs/ja/permission-modes#which-mode-a-session-starts-in)。
 
 **auto mode の既定許可 / ブロック規則の更新（ハーネス関連のみ）**:
 
@@ -743,7 +743,7 @@ Terraform / AWS の直接操作・API の直接変更・クロスリポジトリ
 
 ### 4.16 Claude Projects: coordinator が並列 thread を回す（2026-09、public beta）
 
-2026-09-17 に Claude Code の Projects が作り直され、**ハーネスの「指揮者 + ワーカー」構成を製品機能として使える**ようになった。goal とリポジトリ（または文書）を渡すと、project の会話で coordinator 役の Claude が依頼をタスクに分けて **thread** を並列に起動し、結果をレビューしてまとめる。thread は通常 1 つの Claude Code cloud session で、専用のブランチで作業し、必要なら PR を開く（手元のマシンが要るタスクは Remote Control 経由でローカルでも動かせる）。cloud の thread がリポジトリから読むのはリポジトリ直下の `CLAUDE.md`・`.claude/CLAUDE.md`・`.claude/rules/` だけで、skills・`.claude/settings.json`（permission rules・hooks）・`.mcp.json` は**リポジトリの数に関係なく読まない**（skills は claude.ai アカウントで有効にしたものが読まれる。**2026-11-01 訂正**: 以前は「skills も読み、リポジトリが 1 つなら permission rules と hooks も適用される」と書いていた。詳細は [claude-projects.md](claude-projects.md) §3）。モデルが対応していれば auto mode で動く。thread の中でさらに subagent や workflow に分けることもできる。新しい project の既定は Opus で、thread は effort `high`、coordinator は `low` であり、プランの利用枠をほかのセッションより早く使う。Pro / Max / Ultra の public beta（段階展開。Team / Enterprise は未提供）で、新しい thread は全 project 合わせて 1 日 500 本までである（2026-11-01 更新。2026-10-11 時点の公式は Pro / Max・1 日 200 本と書いていた）。固定ハーネス（4.2 / 4.3）や dynamic workflows（4.7）との使い分けは [claude-projects.md](claude-projects.md) にまとめる。出典: [Let Claude coordinate ongoing work with Projects](https://code.claude.com/docs/en/claude-projects) / [Projects redesigned: from folder to conversation](https://claude.com/resources/articles/projects-redesigned)
+2026-09-17 に Claude Code の Projects が作り直され、**ハーネスの「指揮者 + ワーカー」構成を製品機能として使える**ようになった。goal とリポジトリ（または文書）を渡すと、project の会話で coordinator 役の Claude が依頼をタスクに分けて **thread** を並列に起動し、結果をレビューしてまとめる。thread は通常 1 つの Claude Code cloud session で、専用のブランチで作業し、必要なら PR を開く（手元のマシンが要るタスクは Remote Control 経由でローカルでも動かせる）。cloud の thread がリポジトリから読むのはリポジトリ直下の `CLAUDE.md`・`.claude/CLAUDE.md`・`.claude/rules/` だけで、skills・`.claude/settings.json`（permission rules・hooks）・`.mcp.json` は**リポジトリの数に関係なく読まない**（skills は claude.ai アカウントで有効にしたものが読まれる。**2026-11-01 訂正**: 以前は「skills も読み、リポジトリが 1 つなら permission rules と hooks も適用される」と書いていた。詳細は公式の [Projects（日本語版）の「スレッドがリポジトリから取得するもの」](https://code.claude.com/docs/ja/claude-projects#what-threads-pick-up-from-your-repositories)）。モデルが対応していれば auto mode で動く。thread の中でさらに subagent や workflow に分けることもできる。新しい project の既定は Opus で、thread は effort `high`、coordinator は `low` であり、プランの利用枠をほかのセッションより早く使う。Pro / Max / Ultra の public beta（段階展開。Team / Enterprise は未提供）で、新しい thread は全 project 合わせて 1 日 500 本までである（2026-11-01 更新。2026-10-11 時点の公式は Pro / Max・1 日 200 本と書いていた）。固定ハーネス（4.2 / 4.3）や dynamic workflows（4.7）との使い分けは、公式の [Projects（日本語版）の「プロジェクトと他の Claude Code 機能の関係」](https://code.claude.com/docs/ja/claude-projects#how-projects-relate-to-other-claude-code-features) も参照する。出典: [Let Claude coordinate ongoing work with Projects](https://code.claude.com/docs/en/claude-projects) / [Projects redesigned: from folder to conversation](https://claude.com/resources/articles/projects-redesigned)
 
 ## 5. 実例: 公式実験の結果
 
@@ -842,7 +842,7 @@ model: opus
 「概ね良い」「小さな問題だから大丈夫」という判断は禁止です。
 ```
 
-詳細は @docs/sub-agents.md を参照。
+subagent の定義の書き方は公式の [サブエージェント（日本語版）](https://code.claude.com/docs/ja/sub-agents) を、本リポジトリでの並列運用は [sub-agents.md](sub-agents.md) を参照。
 
 ### 6.2 CLAUDE.md / Skill に評価基準を書く
 
@@ -859,7 +859,7 @@ model: opus
 
 これだけで、評価器を回さなくても「AI スロップ」からの脱却が始まる。
 
-詳細は @docs/skills.md を参照。
+詳細は公式の [Skills（日本語版）](https://code.claude.com/docs/ja/skills) を参照。
 
 ### 6.3 Hooks で簡易フィードバックループを自動化
 
@@ -927,9 +927,9 @@ JARVIS Plugin v0.6.0 で「**並列 SubAgent spawn プロトコル**」が SKILL
 ## 9. 関連ドキュメント
 
 - [ClaudeCode のベストプラクティス](best-practices.md) — 第 4 章「環境を整備する」、第 7 章「自動化・スケールアップ」が本ガイドと密接に関連
-- [ClaudeCode SubAgents ガイド](sub-agents.md) — 生成×評価の分離を SubAgents で実現する詳細
-- [ClaudeCode Skills ガイド](skills.md) — 評価基準の Skill 化、`disable-model-invocation` の活用
-- [ClaudeCode Plugins ガイド](plugins.md) — ハーネス構成のバンドル・配布
+- [sub-agents.md](sub-agents.md) — フラット並列の方針と、JARVIS plugin の並列ディスパッチ
+- [公式の Skills（日本語版）](https://code.claude.com/docs/ja/skills) — 評価基準の Skill 化、`disable-model-invocation` の活用
+- [公式の Plugins（日本語版）](https://code.claude.com/docs/ja/plugins) — ハーネス構成のバンドル・配布
 
 ---
 

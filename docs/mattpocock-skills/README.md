@@ -124,4 +124,4 @@ skill ごとのページは、どれも次の順に並ぶ。
 | misc / in-progress の README | https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336/skills （2026-11-15 確認） |
 | Skills（Claude Code docs） | https://code.claude.com/docs/en/skills （2026-11-15 確認） |
 
-- 関連: [手順書](playbook.md) / [Matt Pocock の AI コーディング環境](../matt-pocock-dev-environment.md) / [Skills ガイド](../skills.md) / [Plugins ガイド](../plugins.md)
+- 関連: [手順書](playbook.md) / [Matt Pocock の AI コーディング環境](../matt-pocock-dev-environment.md) / [公式の Skills（日本語版）](https://code.claude.com/docs/ja/skills) / [公式の Plugins（日本語版）](https://code.claude.com/docs/ja/plugins)

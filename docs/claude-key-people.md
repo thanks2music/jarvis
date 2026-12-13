@@ -99,7 +99,7 @@ Claude と Claude Code を使った開発で、2025〜2026 年に目立った貢
 | 項目 | 内容 |
 |---|---|
 | 何者か | エンジニア・ブロガー |
-| 貢献 | AI エージェントを bash のループで回し続ける手法「Ralph」を提唱した（[ghuntley.com/ralph](https://ghuntley.com/ralph/)、2025-07-14）。記事は Ralph を「In its purest form, Ralph is a Bash loop」と定義し、`while :; do cat PROMPT.md | claude-code ; done` という例を示している。この手法は Matt Pocock などに広く取り入れられた |
+| 貢献 | AI エージェントを bash のループで回し続ける手法「Ralph」を提唱した（[ghuntley.com/ralph](https://ghuntley.com/ralph/)、2025-07-14）。記事は Ralph を「In its purest form, Ralph is a Bash loop」と定義し、`while :; do cat PROMPT.md \| claude-code ; done` という例を示している。この手法は Matt Pocock などに広く取り入れられた |
 | 発信場所 | [ghuntley.com](https://ghuntley.com/)／ X [@GeoffreyHuntley](https://x.com/GeoffreyHuntley)（フォロワー約 9.1 万）／ [how-to-build-a-coding-agent](https://github.com/ghuntley/how-to-build-a-coding-agent)（★約 5.9k） |
 | 学べること | 人がそばにいないときにエージェントを動かす手法（AFK）と、その限界 |
 
