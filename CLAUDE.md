@@ -33,12 +33,12 @@ docs/
 ├── design-workflow.md               ← Design tool decision guide (Claude Design / Figma / skills), adoption criteria for third-party design tools, how to make logos and brand assets
 ├── ai-design-tools.md               ← AI design tool specs (Claude Design, Figma Make / MCP, v0, Google Stitch) + /design-sync walkthrough
 ├── design-tokens.md                 ← Design tokens: concepts, DTCG 2025.10 stable spec, source-of-truth strategies, AI tool ingestion
-├── mcp-setup.md                     ← MCP server setup guide (incl. scope precedence, plugin vs claude.ai connector dedup troubleshooting)
+├── mcp-setup.md                     ← Converting JSON MCP configs to `claude mcp add`, and the measured plugin vs claude.ai connector dedup
 ├── slack-mcp-multi-workspace.md     ← Slack MCP with two workspaces: plugin vs claude.ai connector dedup, per-project workspace split
 ├── figma-mcp.md                     ← Figma MCP (official plugin): OAuth auth model, readable files, whoami check, account-switching runbook
-├── skills-progressive-disclosure.md ← Skills progressive disclosure design
-├── sub-agents.md                    ← ClaudeCode SubAgents guide
-├── memory.md                        ← Memory (CLAUDE.md) system guide
+├── skills-progressive-disclosure.md ← When to split a skill into references: thresholds for Japanese text, a decision flow, the report-session example
+├── sub-agents.md                    ← How this setup runs subagents: the flat-parallel policy and the JARVIS plugin's parallel dispatch
+├── memory.md                        ← Memory notes from practice: symlink and 4-hop limits, measured import savings, JARVIS memory routing
 ├── session-history.md               ← Session JSONL store, --resume cwd matching, safe directory-rename procedure, Zed/ACP visibility
 ├── harness.md                       ← Anthropic's agentic harness design guide
 ├── best-practices.md                ← ClaudeCode best practices and the owner's judgment (updates proposed by the global claude-whats-new skill)
@@ -47,7 +47,7 @@ docs/
 ├── zed.md                           ← Zed editor guide (ACP host for Claude Code, shortcuts, dev workflow, parallel agents)
 ├── zed-shortcuts.md                 ← Personal cheatsheet for the customized keymap.json (multi-project navigation, mnemonics, troubleshooting)
 ├── terminal-display.md              ← Making Claude Code replies readable in the terminal: why replies are all one color, themes vs mods, the splash reply-coloring mod, tmux truecolor, Zed agent panel
-├── model-comparison.md              ← Claude model comparison and plan-limit consumption (Fable 5.1 / Opus 5.5 / Sonnet 5.5 / Haiku 5.5, previous generation kept for comparison, Fable 5 promotional access ended 2026-07-19)
+├── model-comparison.md              ← Why weekly limits drain faster on some models (an estimate), model selection guidance, and what to do after a promotion ends
 ├── llm-api-pricing-comparison.md    ← Cross-vendor LLM API pricing & specs (Anthropic / OpenAI / Google) — unit prices, caching & batch discounts, long-context surcharges, image-token formulas
 ├── static-hosting.md                ← Static-site hosting with a permanent free tier: conclusions, comparison table, picks by use case and cost, custom-domain setup (hub)
 ├── static-hosting/                  ← Details for the hub: selection criteria, cost estimates at 10k / 100k / 1M PV, per-service specs (GitHub Pages, Cloudflare, Vercel, Netlify, others)

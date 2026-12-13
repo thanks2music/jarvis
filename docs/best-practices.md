@@ -1096,7 +1096,7 @@ Sonnet 5 GA と同時に **Pro / Team Standard / Enterprise seat の default が
 
 **`claude-opus-5` が GA し、`opus` / `default` エイリアスの解決先になった**（要 **ClaudeCode v2.1.219 以上**。v2.1.280 で解決先は Opus 5.5 に交代し、Opus 5 は platform docs 上 Legacy 扱いになった）。本節は**置き換えではなく追記**であり、上記の Opus 4.7 / 4.8 / Fable 5 / Sonnet 5 の記述は履歴として保全する。
 
-**基本スペック**（詳細は [model-comparison.md](model-comparison.md)）:
+**基本スペック**（公式: [モデル概要（日本語版）](https://platform.claude.com/docs/ja/models/overview)）:
 
 | 項目 | 内容 |
 |---|---|
@@ -1210,7 +1210,7 @@ Task / Todo ツールの仕様は、公式の [ツールリファレンス（日
 
 **Opus 5.5（2026-09-22）・Sonnet 5.5（09-28）・Haiku 5.5（10-07）がリリースされ、Anthropic API ではそれぞれ `opus` / `sonnet` / `haiku` の解決先になった**（`default` も Microsoft Foundry 以外は Opus 5.5。解決表は本章 Fable 5 節の「model alias のプロバイダ別解決」）。本節は**置き換えではなく追記**であり、上記の Opus 4.7〜Opus 5 の記述は履歴として保全する。
 
-**基本スペック**（詳細は [model-comparison.md](model-comparison.md)）:
+**基本スペック**（公式: [モデル概要（日本語版）](https://platform.claude.com/docs/ja/models/overview)）:
 
 | 項目 | Opus 5.5 | Sonnet 5.5 | Haiku 5.5 |
 |---|---|---|---|
@@ -1338,7 +1338,7 @@ Spawn multiple subagents in the same turn when fanning out across items or readi
 - **自分の作業の verify / double-check に subagent を使わない**（Opus 5 は自己検証するため二重になる）
 - **1 体で足りるなら 1 体にする**
 
-加えて、**明示的な委任基準か決定論的な spawn 上限を置く**ことが推奨される。ClaudeCode 側にも **同時実行 20 / 深さ 3** のハード上限があり、ランタイム側でも暴走ファンアウトは一定程度抑止されている（**per-session 200 の上限は v2.1.224 で撤廃された**。公式の [サブエージェント（日本語版）](https://code.claude.com/docs/ja/sub-agents)参照）。`--max-budget-usd` は **background subagent も停止させる**（v2.1.217 修正）。
+加えて、**明示的な委任基準か決定論的な spawn 上限を置く**ことが推奨される。ClaudeCode 側にも既定で **同時実行 20 以上 / 深さ 3** の上限があり（`CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` / `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` で変えられる）、ランタイム側でも暴走ファンアウトは一定程度抑止されている（**per-session 200 の上限は v2.1.224 で撤廃された**。公式の [サブエージェント（日本語版）](https://code.claude.com/docs/ja/sub-agents)参照）。`--max-budget-usd` は **background subagent も停止させる**（v2.1.217 修正）。
 
 | モデル世代 | 委任に関する既定の傾向 | プロンプトでの対処 |
 |---|---|---|

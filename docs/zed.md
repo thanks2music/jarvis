@@ -1,7 +1,7 @@
 # Zed エディタ活用ガイド（ClaudeCode を ACP で動かす）
 
 > この doc は、公式の説明は公式のドキュメントに任せ、自分の判断・実測・運用だけを書く。公式: [External Agents](https://zed.dev/docs/ai/external-agents) / [Parallel Agents](https://zed.dev/docs/ai/parallel-agents)（英語のみ）
-> 最終更新: 2026-12-13
+> 最終更新: 2026-12-13（ショートカット・仕様の確認は 2026-06-08、macOS 基準）
 
 Zed の公式ドキュメントは英語のみのため、ClaudeCode の運用に効く操作と機能は日本語の要約として残している。UI の基本（Command Palette・ドック・Multibuffer など）は [Getting Started](https://zed.dev/docs/getting-started) に任せる。
 

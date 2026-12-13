@@ -3,7 +3,7 @@
 > この doc は、公式の説明は公式のドキュメントに任せ、自分の判断・実測・運用だけを書く。公式: [Claude をスキルで拡張する](https://code.claude.com/docs/ja/skills)
 > 最終更新: 2026-12-13
 
-Progressive Disclosure の仕組みと SKILL.md の書き方は公式に任せる。公式は SKILL.md を 500 行以下に保つよう勧め、[anthropics/claude-code の plugin-dev スキル](https://github.com/anthropics/claude-code/blob/main/plugins/plugin-dev/skills/skill-development/SKILL.md) は英語で 1,500〜2,000 words を勧めている。この doc には、それを日本語のスキルに当てはめるときの目安と、分割するかどうかの判断、本リポジトリでの実践例を書く。
+Progressive Disclosure の仕組みと SKILL.md の書き方は公式に任せる。公式は SKILL.md を 500 行未満に保つよう勧め、[anthropics/claude-plugins-official の plugin-dev スキル](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/plugin-dev/skills/skill-development/SKILL.md) は英語で 1,500〜2,000 words を勧めている。この doc には、それを日本語のスキルに当てはめるときの目安と、分割するかどうかの判断、本リポジトリでの実践例を書く。
 
 ---
 
@@ -21,6 +21,11 @@ Progressive Disclosure の仕組みと SKILL.md の書き方は公式に任せ�
 references/ 内の個々のファイルにも上限の意識は必要である。1 ファイルあたり **500 行以下** を目安にする。それを超える場合はさらにファイルを分割する。
 
 ---
+
+## 分割するときに守ること
+
+- **情報を重複させない**: SKILL.md と references/ に同じ情報を書かない。1 箇所にだけ置く（SKILL.md にテンプレートの要約、references/ に全文、のように分けると同期がずれる）。迷ったら references/ に置き、SKILL.md には「〜は references/xxx.md を参照」の一文だけを書く
+- **分けてもコンテキストは減らない**: 分割で軽くなるのは初期ロードだけで、Claude が references/ を読んだ時点でその分は消費される。利点は、読まずに済む場合があること、SKILL.md の手順が見通しやすくなること、ファイル単位で保守できること
 
 ## 適用判断フローチャート
 

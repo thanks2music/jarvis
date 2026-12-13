@@ -1,6 +1,6 @@
 # 使用ツールスタック
 
-> 最終更新: 2026-11-01
+> 最終更新: 2026-12-13
 
 AI を活用した開発で使用しているツール群。試行錯誤中のため、今後追加・変更される可能性がある。
 
@@ -114,3 +114,7 @@ claude.ai で接続したコネクタは ClaudeCode にも自動で現れる（�
 | `revolution` | Plugin | Revolution プロジェクトのタスク管理と情報収集 |
 | `diagram-maker` | Plugin | draw.io の図を生成し、自己検証まで行う |
 | `claude-whats-new` | Personal | 公式 ClaudeCode docs の更新を週次の学習ダイジェストにまとめ、本リポジトリの判断系 docs への更新を提案する（承認したものだけ反映）。2026-12 に Project スコープの `claude-docs-sync` から置き換えた |
+
+> **運用の判断**
+> - 自作スキルが多い（2026-12 時点で 49 個）ので、スキル一覧の予算（`skillListingBudgetFraction`、既定 1%）を圧迫しやすい。使う頻度の低いスキルを `name-only` にすると、description の分を空けつつ、存在は忘れない状態にできる
+> - 実体を avengers に置いて `~/.claude/skills/` へ symlink する配置は、`@skills-dir` の plugin（`~/.claude/skills/<name>/` に `.claude-plugin/plugin.json` を置く）とそのまま噛み合う。marketplace を用意せずに plugin 化する選択肢になる。公式: [プラグイン（日本語版）](https://code.claude.com/docs/ja/plugins)

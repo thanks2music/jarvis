@@ -112,8 +112,8 @@ claude mcp add --transport stdio -s user codex -e OPENAI_API_KEY=sk-YOUR_OPENAI_
 
 ### 変換時の注意点
 
-1. **トランスポートの判定**: JSON に `"command"` があれば `stdio`、URL だけなら `http`（`sse` は非推奨のため新規は `http`、双方向 push が必要なら `ws`）
-2. **`--` セパレータは stdio のみ**: `http` / `sse` / `ws` では不要（URL を直接指定する）
+1. **トランスポートの判定**: JSON に `"command"` があれば `stdio`、`"url"` なら `type` に合わせて `http` か `sse`（`sse` は非推奨のため新規は `http`）。`claude mcp add-json` で `url` のエントリを足すときは `type` を必ず付ける（公式は、`type` の無いエントリを stdio として読み、そのサーバーを読み込まないとしている）。`wss://` の WebSocket は `--transport` では足せないので、公式の [Option 4](https://code.claude.com/docs/ja/mcp#option-4-add-a-remote-websocket-server) の手順を使う
+2. **`--` セパレータは stdio のみ**: `http` / `sse` では不要（URL を直接指定する）
 3. **環境変数に API キーを含む場合**: `-e` で渡すか、事前に `export` しておく。`-s user` / `local` で保存すると `~/.claude.json` にキーが平文で保存される点に注意
 4. **`--transport http` が args に含まれる場合**: これは MCP サーバー自体の内部オプション（サーバーが HTTP モードで起動する指示）であり、`claude mcp add` の `--transport` とは別物である。ClaudeCode と MCP サーバー間の通信は `stdio`（stdin/stdout 経由）のまま
 

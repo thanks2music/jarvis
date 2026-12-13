@@ -371,7 +371,7 @@ Anthropic はリセットを次のように説明している。
 > - fallback は **biology → Opus 5 / cybersecurity → Opus 4.8**（Fable 5 と同じ）
 > - ⚠️ **無人長時間ループで Fable を既定にしない**: プラン・シート次第で usage credits 課金になり、interactive では同意プロンプトが出る。**Remote Control / background session / agent team では `dialogExpiry`（既定 5 分）でターンが打ち切られる**ため、サイレントな停止要因になる
 >
-> 出典: [Model configuration](https://code.claude.com/docs/en/model-config) / [model-comparison.md](model-comparison.md)
+> 出典: [Model configuration](https://code.claude.com/docs/en/model-config)
 
 > **Opus 5 での補足（2026-07-24 リリース、最重要）**: Opus 5 はハーネス設計の前提を 2 つの意味で変えた。
 >
@@ -527,7 +527,7 @@ dynamic workflows と subagent には以下のハード制約がある。設計�
 | 1 run の総 agent 数 | 1,000（暴走ループのバックストップ） |
 | 1 回の `parallel()` / `pipeline()` に渡せる item 数 | 4,096（超過は明示エラー。サイレント切り捨てではない） |
 | large workflow 警告 | 25 agent または 150 万トークン超（v2.1.219 以降は size guideline 設定値で置換） |
-| subagent の concurrent / depth | **20 / 3**（**per-session の 200 上限は v2.1.224 で撤廃された**。公式の [サブエージェント（日本語版）](https://code.claude.com/docs/ja/sub-agents)参照。**`ultracode` セッションは concurrent 20 の制約を免除される**） |
+| subagent の concurrent / depth | 既定で **20 以上 / 3**（`CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` / `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` で変えられる。**per-session の 200 上限は v2.1.224 で撤廃された**。公式の [サブエージェント（日本語版）](https://code.claude.com/docs/ja/sub-agents)参照。**`ultracode` セッションは concurrent 20 の制約を免除される**） |
 | workflow subagent の permission mode | ⚠️ **2026-09-03 訂正: 「常に `acceptEdits`」ではない。** workflow が spawn する subagent は**あなたの permission rules を使い、permission mode は subagent の通常ルールで決まる**（未指定なら親会話のモードを継承）。親が auto mode なら frontmatter の `permissionMode` は無視され classifier が評価する。親が `bypassPermissions` / `acceptEdits` ならそれが優先し、上書きできない |
 | 保存先 | `.claude/workflows/` と `~/.claude/workflows/`（plugin 配布は `workflows/`） |
 
@@ -842,7 +842,7 @@ model: opus
 「概ね良い」「小さな問題だから大丈夫」という判断は禁止です。
 ```
 
-詳細は @docs/sub-agents.md を参照。
+subagent の定義の書き方は公式の [サブエージェント（日本語版）](https://code.claude.com/docs/ja/sub-agents) を、本リポジトリでの並列運用は [sub-agents.md](sub-agents.md) を参照。
 
 ### 6.2 CLAUDE.md / Skill に評価基準を書く
 
@@ -927,7 +927,7 @@ JARVIS Plugin v0.6.0 で「**並列 SubAgent spawn プロトコル**」が SKILL
 ## 9. 関連ドキュメント
 
 - [ClaudeCode のベストプラクティス](best-practices.md) — 第 4 章「環境を整備する」、第 7 章「自動化・スケールアップ」が本ガイドと密接に関連
-- [ClaudeCode SubAgents ガイド](sub-agents.md) — 生成×評価の分離を SubAgents で実現する詳細
+- [sub-agents.md](sub-agents.md) — フラット並列の方針と、JARVIS plugin の並列ディスパッチ
 - [公式の Skills（日本語版）](https://code.claude.com/docs/ja/skills) — 評価基準の Skill 化、`disable-model-invocation` の活用
 - [公式の Plugins（日本語版）](https://code.claude.com/docs/ja/plugins) — ハーネス構成のバンドル・配布
 
