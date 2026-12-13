@@ -113,7 +113,7 @@ claude.ai で接続したコネクタは ClaudeCode にも自動で現れる（�
 | `git-commit` | Personal | emoji + 種別付きのメッセージでコミットする（明示起動のみ） |
 | `revolution` | Plugin | Revolution プロジェクトのタスク管理と情報収集 |
 | `diagram-maker` | Plugin | draw.io の図を生成し、自己検証まで行う |
-| `claude-whats-new` | Personal | 公式 ClaudeCode docs の更新を週次の学習ダイジェストにまとめ、本リポジトリの判断系 docs への更新を提案する（承認したものだけ反映）。2026-12 に Project スコープの `claude-docs-sync` から置き換えた |
+| `claude-whats-new` | Personal | 公式 ClaudeCode docs の更新を週次の学習ダイジェストにまとめ、本リポジトリの判断系 docs への更新を提案する（承認したものだけ反映） |
 
 > **運用の判断**
 > - 自作スキルが多い（2026-12 時点で 49 個）ので、スキル一覧の予算（`skillListingBudgetFraction`、既定 1%）を圧迫しやすい。使う頻度の低いスキルを `name-only` にすると、description の分を空けつつ、存在は忘れない状態にできる

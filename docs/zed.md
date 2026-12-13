@@ -34,7 +34,7 @@ Zed の公式ドキュメントは英語のみのため、ClaudeCode の運用�
 | 定義へジャンプ | `F12` | `editor::GoToDefinition` |
 | 戻る / 進む | `Ctrl+-` / `Ctrl+_` | `pane::GoBack` / `pane::GoForward` |
 | 行番号へジャンプ | `Ctrl+G` | `go_to_line::Toggle` |
-| バッファ内シンボル | `Cmd+Shift+O` | `outline::Toggle` |
+| バッファ内シンボル | `Cmd+Shift+O` | `outline::Toggle`（自分の keymap では Open Recent Project に再割り当て済み。[zed-shortcuts.md](zed-shortcuts.md)） |
 | Project Panel フォーカス | `Cmd+Shift+E` | `project_panel::ToggleFocus` |
 
 ### 1.3 編集
@@ -221,6 +221,8 @@ Zed の Parallel Agents / Threads Sidebar / worktree ライフサイクル管理
 ---
 
 ## 4. 推奨運用（まとめ）
+
+> ここのキーは Zed の既定である。自分の keymap.json での実際のキーは [zed-shortcuts.md](zed-shortcuts.md) にまとめている。
 
 本リポジトリ・JARVIS の運用文脈での推奨スタイル。
 

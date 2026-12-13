@@ -145,7 +145,7 @@ Why plain links instead of @-imports:
 - When editing manually, always ground changes in official primary sources and record the source URL and the update date.
 - For model-generation notes, append (keep the history) rather than replace, so the evolution stays traceable.
 
-> **Where the `claude-whats-new` skill lives**: it is a global (personal) skill, version-controlled in the private `avengers` repository like every other ClaudeCode skill and plugin. Edit and commit it there. There is no project-scoped skill or symlink for it in this repository; the former project skill `claude-docs-sync` and the mirror docs it kept in sync were retired.
+> `claude-whats-new` is a global skill kept in the private `avengers` repository. Edit it there; do not add a project-scoped copy here.
 
 ## Operating Principles (decision criteria)
 
