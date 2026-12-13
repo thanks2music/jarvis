@@ -25,6 +25,7 @@
 - SubAgent からは `AskUserQuestion` が使用不可。ユーザーへの問いはメイン Claude のみが担う
 - SubAgent は「ユーザー確認が必要な事項」セクションを返却し、メイン Claude がそれを集約して `AskUserQuestion` で問う
 - nested SubAgent は使わない (フラット並列)
+- 部署 SubAgent を会話と別のモデル（定義の `model`）で動かすときは、定義に `effort` も書く。v2.1.317 から、別モデルの SubAgent は会話の effort を引き継がず、そのモデルに保存された値か既定値で動く（公式: "On another model, that level doesn't apply. To choose its level, set the `effort` field."。[カスタムサブエージェントの作成](https://code.claude.com/docs/ja/sub-agents)）
 - サブ職能 SubAgent は**事前生成しない** (公式 "Define a custom subagent when you keep spawning the same kind of worker" 準拠)。運用で繰り返しパターンが見えてから SKILL.md の「サブ職能の自動提案」フローで追加する
 
 **使い分け** (`/harness-loop` との対比):
