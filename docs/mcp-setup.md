@@ -119,7 +119,7 @@ claude mcp add --transport stdio -s user codex -e OPENAI_API_KEY=sk-YOUR_OPENAI_
 
 ## plugin と connector が同じ URL だと両方とも使えなくなる
 
-> **2026-11-07 実測（v2.1.318）**。docs の優先順位（同じ URL のサーバーを ClaudeCode 側で追加していればそちらが優先され、claude.ai の connector は `/mcp` で hidden になる。公式: [MCP を使用して Claude Code をツールに接続する](https://code.claude.com/docs/ja/mcp)）と食い違う挙動であり、不具合と考えられる。changelog と issue での裏付けは取っていない。
+> **2026-11-07 実測（v2.1.318）**。docs の優先順位（同じ URL のサーバーを ClaudeCode 側で追加していればそちらが優先され、claude.ai の connector は `/mcp` で hidden になる。公式: [MCP を使用して Claude Code をツールに接続する](https://code.claude.com/docs/ja/mcp)）と食い違う挙動であり、不具合と考えられる。changelog と issue での裏付けは取っていない。ただし公式は、`claude -p`・Agent SDK・VS Code のセッションでは逆に connector が plugin より優先されるとしている（"In `claude -p`, Agent SDK, and VS Code sessions, connectors rank above plugin-provided servers."。同ページの「スコープの階層と優先順位」）。
 
 - **症状**: `claude mcp list` では plugin のサーバーが `✔ Connected` なのに、セッションの中にその plugin のツール（`mcp__plugin_<plugin>_<server>__*`）が 1 つも無い。claude.ai 側の同じサービスの connector が、要認証として表示されることがある。`claude mcp list` と `claude mcp get` はセッションとは別に接続を確かめるため、この状態を検出できない
 - **原因**: plugin が提供するサーバーと claude.ai の connector が、同じ URL を指している。docs どおりなら plugin が優先され、connector が hidden になる。実際には互いを抑止し、両方のツールが消えた
@@ -136,7 +136,7 @@ grep -E 'Lazy dedup|Suppressing claude.ai connector' "$log"; rm -f "$log"
 - ログには環境の情報なども書き出される。`mktemp` は所有者だけが読める（mode 0600）ファイルを作るので、それを `--debug-file` に渡し、確認後に消す。`/tmp/...` を直接渡すと、他のユーザーも読める権限（644）で作られた（実測）
 - 検索している文言は ClaudeCode 内部のログで、版によって変わりうる（v2.1.318 で確認）
 
-次のような行が出れば、この問題が起きている。
+次の 2 行が**両方**出れば、この問題が起きている。上の確認は `claude -p` で動かすので、1 行目（plugin を抑止した）だけなら公式どおりの優先順位である。問題は、2 行目のように connector の側も抑止され、どちらも残らないことにある。
 
 ```
 [MCP] Lazy dedup: suppressing 2 plugin server(s) that duplicate claude.ai connectors: plugin:figma:figma, plugin:Notion:notion
