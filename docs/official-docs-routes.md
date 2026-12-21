@@ -57,7 +57,7 @@ Context7 の MCP サーバーは「必ず最初に Context7 を呼ぶ」と指�
 |---|---|---|
 | Next.js | 同梱 `node_modules/next/dist/docs`（16.2+） | `nextjs.org/docs/llms.txt`・`llms-full.txt` |
 | Turborepo | 同梱 `node_modules/turbo/docs`、`turbo docs <query>` | `turborepo.dev/llms.txt` |
-| React・Node.js・shadcn/ui・Base UI・Fumadocs・GSAP・Vite・Vitest・PHPStan | 各サイトの `llms.txt` → `.md` | Context7 |
+| React・Node.js・shadcn/ui・Base UI・Fumadocs・GSAP・Vite・Vitest・PHPStan | 各サイトの `llms.txt` → `.md`（`react.dev`・`nodejs.org`・`ui.shadcn.com`・`base-ui.com`・`www.fumadocs.dev`・`gsap.com`・`vite.dev`・`vitest.dev`・`phpstan.org`） | Context7 |
 | Zod・Hono・Composer・Pest | `llms-full.txt`（Hono は `llms-small.txt` もある） | Context7 |
 | Drizzle ORM | `orm.drizzle.team/llms.txt` | Context7（llms-full は 3.8 MB あるので、全体の検索は Context7 が向く） |
 | Laravel | `laravel.com/php/docs/{12.x\|13.x}/<page>.md`、検索は `laravel.com/llms/search?q=` | Context7 |
@@ -87,9 +87,11 @@ claude plugin install mongodb@claude-plugins-official --scope user
 npx skills add vercel/next.js -g -a claude-code -s 'next-*' -y
 ```
 
+- `skills add` は取得した物を確認なしで入れる。入れた後に、7 つの SKILL.md が Markdown だけで、`curl`・`| sh`・`eval` などを含まないことを確かめた
+
 - 5 つの HTTP MCP のツールは、どれも readOnlyHint（読み取り専用の印）付きだった。`tools/list` で確かめた
 - MongoDB の Plugin は DB を操作するツールも持つ。提供元の既定のまま入れ、docs の 2 つ（`search-knowledge`・`list-knowledge-sources`）だけを確認なしで使えるようにした
-- 新しい docs のツールは、`~/.claude/settings.json` の `PreToolUse`（allow を返す hook）と `PermissionRequest` の両方に、`mcp__bun-docs__search_bun` のような `mcp__<サーバー名>__<ツール名>` の完全一致で足した。片方だけだと、Plan モードかそれ以外のどちらかで承認待ちになる。Plan モードでは、readOnlyHint の無い MCP ツールに allow ルールも PreToolUse の allow も効かないためである
+- 新しい docs のツールは、`~/.claude/settings.json` の `PreToolUse`（allow を返す hook）と `PermissionRequest` の両方に、`mcp__bun-docs__search_bun` のような `mcp__<サーバー名>__<ツール名>` の完全一致で足した。片方だけだと、Plan モードかそれ以外のどちらかで承認待ちになる。Plan モードでは、読み取り専用でない呼び出しに PreToolUse の allow が効かないためである（[Hook approvals in plan mode](https://code.claude.com/docs/en/permissions#hook-approvals-in-plan-mode)）。MCP ツールは、`readOnlyHint` が `true` の物だけが読み取り専用と扱われる（[公式](https://code.claude.com/docs/en/plugins/mods/events#check-whether-a-tool-call-is-read-only)）
 - 表に載せた docs のドメインは、`permissions.allow` に `WebFetch(domain:<host>)` で足した（[公式の書式](https://code.claude.com/docs/en/permissions.md)）
 
 ### 入れなかった物
