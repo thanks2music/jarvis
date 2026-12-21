@@ -49,11 +49,11 @@ AI エージェントとの開発で採用している駆動開発の手法。**
 | MCP サーバー | 用途 |
 |-------------|------|
 | [Context7](https://github.com/upstash/context7) | ライブラリのドキュメントの横断検索。第三者の索引なので、提供元の MCP や llms.txt が無い技術で使う |
-| [Claude Platform Docs MCP](https://platform.claude.com/docs/mcp) | Claude API・Managed Agents の公式 docs の検索（認証なし。2026-12-21 追加） |
-| [Claude Code Docs MCP](https://code.claude.com/docs/mcp) | Claude Code・Agent SDK の公式 docs の検索（認証なし。2026-12-21 追加） |
-| [OpenAI Docs MCP](https://developers.openai.com/learn/docs-mcp) | OpenAI API の公式 docs と OpenAPI 仕様の参照（認証なし。2026-12-21 追加） |
-| Bun Docs MCP（`bun.com/docs/mcp`） | Bun の公式 docs の検索（認証なし。2026-12-21 追加） |
-| Docker Docs MCP（`ai-backend-service.docker.com/mcp`） | Docker の公式 docs の検索（認証なし。[docs.docker.com/llms.txt](https://docs.docker.com/llms.txt) で告知。2026-12-21 追加） |
+| [Claude Platform Docs MCP](https://platform.claude.com/docs/mcp) | Claude API・Managed Agents の公式 docs の検索（認証なし） |
+| [Claude Code Docs MCP](https://code.claude.com/docs/mcp) | Claude Code・Agent SDK の公式 docs の検索（認証なし） |
+| [OpenAI Docs MCP](https://developers.openai.com/learn/docs-mcp) | OpenAI API の公式 docs と OpenAPI 仕様の参照（認証なし） |
+| Bun Docs MCP（`bun.com/docs/mcp`） | Bun の公式 docs の検索（認証なし） |
+| Docker Docs MCP（`ai-backend-service.docker.com/mcp`） | Docker の公式 docs の検索（認証なし。[docs.docker.com/llms.txt](https://docs.docker.com/llms.txt) で告知） |
 | [DeepWiki](https://docs.devin.ai/work-with-devin/deepwiki-mcp) | 公開 GitHub リポジトリの AI ドキュメント（`mcp.deepwiki.com`） |
 | [Devin MCP](https://docs.devin.ai/work-with-devin/devin-mcp) | DeepWiki の認証付き版（プライベートリポジトリに対応）と Devin の操作（`mcp.devin.ai`） |
 | [AWS Documentation MCP](https://github.com/awslabs/mcp/tree/main/src/aws-documentation-mcp-server) | AWS 公式ドキュメントの検索・参照 |
@@ -86,7 +86,7 @@ AI エージェントとの開発で採用している駆動開発の手法。**
 | [Terraform MCP](https://github.com/hashicorp/terraform-mcp-server) | Terraform Registry の provider / module 情報の参照 |
 | [Prisma MCP](https://www.prisma.io/docs/postgres/integrations/mcp-server) | Prisma のローカル操作と Prisma Postgres の管理 |
 | [Laravel Boost](https://github.com/laravel/boost) | Laravel プロジェクトの中でだけ動く MCP（`php artisan boost:mcp`）。アプリに `laravel/boost` が入っていないと動かない |
-| [MongoDB MCP](https://github.com/mongodb-js/mongodb-mcp-server) | MongoDB 公式。docs の検索（`search-knowledge`）は接続文字列なしで使える。DB 操作のツールも持つ（2026-12-21 に user scope で追加） |
+| [MongoDB MCP](https://github.com/mongodb-js/mongodb-mcp-server) | MongoDB 公式。docs の検索（`search-knowledge`）は接続文字列なしで使える。DB 操作のツールも持つ（user scope） |
 | [GitHub MCP Server](https://github.com/github/github-mcp-server) | プラグインは有効だが、Personal Access Token を設定していないため接続していない。GitHub の操作は `gh` CLI で行う |
 
 ### claude.ai コネクタ
