@@ -34,6 +34,7 @@ docs/
 ├── ai-design-tools.md               ← AI design tool specs (Claude Design, Figma Make / MCP, v0, Google Stitch) + /design-sync walkthrough
 ├── design-tokens.md                 ← Design tokens: concepts, DTCG 2025.10 stable spec, source-of-truth strategies, AI tool ingestion
 ├── mcp-setup.md                     ← Converting JSON MCP configs to `claude mcp add`, and the measured plugin vs claude.ai connector dedup
+├── official-docs-routes.md          ← Per-technology official docs routes (vendor MCP → bundled docs / llms.txt → Context7), why Context7-first was dropped, what was installed
 ├── slack-mcp-multi-workspace.md     ← Slack MCP with two workspaces: plugin vs claude.ai connector dedup, per-project workspace split
 ├── figma-mcp.md                     ← Figma MCP (official plugin): OAuth auth model, readable files, whoami check, account-switching runbook
 ├── skills-progressive-disclosure.md ← When to split a skill into references: thresholds for Japanese text, a decision flow, the report-session example
@@ -105,6 +106,7 @@ Why plain links instead of @-imports:
 - AI design tool specs & comparison: [docs/ai-design-tools.md](docs/ai-design-tools.md)
 - Design tokens (concepts, DTCG 2025.10, source-of-truth strategies): [docs/design-tokens.md](docs/design-tokens.md)
 - MCP setup: [docs/mcp-setup.md](docs/mcp-setup.md)
+- Official docs routes per technology: [docs/official-docs-routes.md](docs/official-docs-routes.md)
 - Slack MCP with multiple workspaces: [docs/slack-mcp-multi-workspace.md](docs/slack-mcp-multi-workspace.md)
 - Figma MCP auth & account switching: [docs/figma-mcp.md](docs/figma-mcp.md)
 - Skills progressive disclosure: [docs/skills-progressive-disclosure.md](docs/skills-progressive-disclosure.md)

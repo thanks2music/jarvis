@@ -30,6 +30,7 @@ Official explanations of Claude Code features are left to the [official Japanese
 | [AI Design Tools](docs/ai-design-tools.md) | Specs and current state of AI design tools — Claude Design (primary), Figma Make / Figma MCP (secondary), v0, Google Stitch — plus step-by-step `/design-sync` usage with Claude Code |
 | [Design Tokens](docs/design-tokens.md) | Design tokens from first principles — the DTCG 2025.10 stable spec, where to put the source of truth (Figma / code + registry / neutral JSON), and how each AI tool ingests a design system |
 | [MCP Server Setup Guide](docs/mcp-setup.md) | Converting JSON MCP configs to `claude mcp add`, and the measured plugin vs claude.ai connector duplicate that hides both in sessions |
+| [Official Docs Routes](docs/official-docs-routes.md) | Which official route Claude uses to read each technology's docs — vendor docs MCPs, bundled docs, llms.txt and `.md` pages, then Context7 — why the order changed from Context7-first, and what was installed |
 | [Slack MCP with Multiple Workspaces](docs/slack-mcp-multi-workspace.md) | Using a work and a personal Slack workspace from Claude Code — why the plugin and the claude.ai connector cannot run in one session, and how to pick a workspace per project |
 | [Figma MCP Auth & Account Switching](docs/figma-mcp.md) | How the official Figma plugin's MCP server signs in (OAuth), which files it can read, how to check the signed-in account, and how to switch Figma accounts |
 | [Skills Progressive Disclosure](docs/skills-progressive-disclosure.md) | When to split a skill into references — thresholds for Japanese text, a decision flow, and the report-session example |
@@ -89,6 +90,7 @@ Claude Code の機能の公式な解説は [公式の日本語版ドキュメン
 | [AI デザイン制作ツール](docs/ai-design-tools.md) | AI デザインツールの仕様と現在地 — Claude Design（主）・Figma Make / Figma MCP（次点）・v0・Google Stitch — と Claude Code との `/design-sync` 実践手順 |
 | [デザイントークン](docs/design-tokens.md) | デザイントークンの概念と規格 — DTCG 2025.10 安定版・正本をどこに置くか（Figma / コード + registry / 中立 JSON）・各 AI ツールへの渡し方 |
 | [MCP サーバーの追加方法ガイド](docs/mcp-setup.md) | JSON の MCP 設定を `claude mcp add` に変換する手順と、plugin と claude.ai の connector の重複で両方が使えなくなる問題（実測） |
+| [技術ごとの公式ドキュメントの参照経路](docs/official-docs-routes.md) | 技術ごとに、Claude が公式 docs を読む経路 — 提供元の docs MCP・同梱 docs・llms.txt と `.md`・Context7 — と、「まず Context7」から順番を変えた理由、入れた物 |
 | [Slack の MCP で複数のワークスペースを使い分ける](docs/slack-mcp-multi-workspace.md) | 仕事用と個人用の Slack を ClaudeCode から使う手順 — plugin と claude.ai の connector を 1 つのセッションで併用できない理由と、プロジェクトごとにワークスペースを分ける方法 |
 | [Figma MCP の認証とアカウント切り替え](docs/figma-mcp.md) | 公式 Figma plugin の MCP の認証方式（OAuth）・読めるファイル・サインイン中のアカウントの確かめ方・アカウントの切り替え手順 |
 | [Skills の段階的開示](docs/skills-progressive-disclosure.md) | skill を references に分ける判断 — 日本語での目安・判断フロー・report-session の実践例 |
