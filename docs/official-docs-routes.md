@@ -2,7 +2,7 @@
 
 > この doc は、公式の説明は各提供元に任せ、自分の判断・実測・運用だけを書く。用語（提供元公式・マーケット掲載・非公式・参照経路）は [GLOSSARY.md](../GLOSSARY.md) で定めている。
 >
-> 調べた日: 2026-12-16（2026-12-21 に再確認）
+> 調べた日: 2026-12-16（2026-12-21 に、表の URL を curl で、MCP のツール名を `tools/list` で確かめ直した）
 
 個人開発と業務で使う技術のすべてについて、提供元公式の Plugin・MCP・Skill・llms.txt があるかを調べた。そのうえで、Claude Code が公式ドキュメントをすぐに引ける環境を作った。この doc はその結果と、情報収集の順番を組み替えた理由をまとめる。
 
@@ -36,12 +36,12 @@ Context7 の MCP サーバーは「必ず最初に Context7 を呼ぶ」と指�
 | Claude API / Managed Agents | `claude-platform-docs` MCP（`platform.claude.com/docs/mcp`） | 組み込みの `claude-api` skill | 認証なし |
 | Claude Code / Agent SDK | `claude-code-docs` MCP（`code.claude.com/docs/mcp`） | `code.claude.com/docs/en/<page>.md` | 認証なし。Agent SDK の docs はこちらにある（Claude Platform の MCP には無い） |
 | OpenAI API | `openai-docs` MCP（`developers.openai.com/mcp`） | `developers.openai.com/llms.txt` | 認証なし |
-| Gemini API | `gemini-api-docs` MCP | `aistudio.google.com/llms.txt` | |
-| Bun | `bun-docs` MCP（`bun.com/docs/mcp`） | `bun.com/llms.txt` | 認証なし |
+| Gemini API | `gemini-api-docs` MCP | `aistudio.google.com/llms.txt` | 認証なし |
+| Bun | `bun-docs` MCP（`bun.com/docs/mcp`） | `bun.com/llms.txt` | 認証なし。提供元の告知は見つかっていない（下の「出典」） |
 | Docker | `docker-docs` MCP（`ai-backend-service.docker.com/mcp`） | `docs.docker.com/llms.txt` | 認証なし。llms.txt で告知されている |
 | MongoDB | `mongodb` Plugin の `search-knowledge` | `www.mongodb.com/docs/llms.txt` | 接続文字列なしで使える。Amazon DocumentDB は AWS の docs で引く |
-| Supabase | `supabase` MCP の `search_docs` | `supabase.com/llms.txt` | |
-| Firebase | `firebase` Plugin の `developerknowledge_*` | `firebase.google.com/static/docs/llms.txt` | |
+| Supabase | `supabase` MCP の `search_docs` | `supabase.com/llms.txt` | 手元は個人アクセストークンを使う stdio 版（`--read-only`） |
+| Firebase | `firebase` Plugin の `developerknowledge_*` | `firebase.google.com/static/docs/llms.txt` | Firebase CLI のログイン情報で動く（[Firebase MCP server](https://firebase.google.com/docs/ai-assistance/mcp-server)） |
 | Google Cloud・Workspace API・Apps Script | Developer Knowledge MCP | ページの `.md` 版 | |
 | Cloudflare | `cloudflare` Plugin の `docs` | `developers.cloudflare.com/<product>/llms.txt` | |
 | Vercel | `vercel` Plugin の `search_vercel_documentation` | `vercel.com/docs/<page>.md` | 検索の中身は Context7 の索引 |
@@ -89,7 +89,7 @@ npx skills add vercel/next.js -g -a claude-code -s 'next-*' -y
 
 - 5 つの HTTP MCP のツールは、どれも readOnlyHint（読み取り専用の印）付きだった。`tools/list` で確かめた
 - MongoDB の Plugin は DB を操作するツールも持つ。提供元の既定のまま入れ、docs の 2 つ（`search-knowledge`・`list-knowledge-sources`）だけを確認なしで使えるようにした
-- 新しい docs のツールは、`~/.claude/settings.json` の `PreToolUse`（allow を返す hook）と `PermissionRequest` の両方に足した。片方だけだと、Plan モードかそれ以外のどちらかで承認待ちになる。Plan モードでは、readOnlyHint の無い MCP ツールに allow ルールも PreToolUse の allow も効かないためである
+- 新しい docs のツールは、`~/.claude/settings.json` の `PreToolUse`（allow を返す hook）と `PermissionRequest` の両方に、`mcp__bun-docs__search_bun` のような `mcp__<サーバー名>__<ツール名>` の完全一致で足した。片方だけだと、Plan モードかそれ以外のどちらかで承認待ちになる。Plan モードでは、readOnlyHint の無い MCP ツールに allow ルールも PreToolUse の allow も効かないためである
 - 表に載せた docs のドメインは、`permissions.allow` に `WebFetch(domain:<host>)` で足した（[公式の書式](https://code.claude.com/docs/en/permissions.md)）
 
 ### 入れなかった物
