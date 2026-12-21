@@ -39,7 +39,7 @@ Context7 の MCP サーバーは「必ず最初に Context7 を呼ぶ」と指�
 | Gemini API | `gemini-api-docs` MCP | `aistudio.google.com/llms.txt` | |
 | Bun | `bun-docs` MCP（`bun.com/docs/mcp`） | `bun.com/llms.txt` | 認証なし |
 | Docker | `docker-docs` MCP（`ai-backend-service.docker.com/mcp`） | `docs.docker.com/llms.txt` | 認証なし。llms.txt で告知されている |
-| MongoDB | `mongodb` Plugin の `search-knowledge` | `mongodb.com/docs/llms.txt` | 接続文字列なしで使える。Amazon DocumentDB は AWS の docs で引く |
+| MongoDB | `mongodb` Plugin の `search-knowledge` | `www.mongodb.com/docs/llms.txt` | 接続文字列なしで使える。Amazon DocumentDB は AWS の docs で引く |
 | Supabase | `supabase` MCP の `search_docs` | `supabase.com/llms.txt` | |
 | Firebase | `firebase` Plugin の `developerknowledge_*` | `firebase.google.com/static/docs/llms.txt` | |
 | Google Cloud・Workspace API・Apps Script | Developer Knowledge MCP | ページの `.md` 版 | |
@@ -49,6 +49,7 @@ Context7 の MCP サーバーは「必ず最初に Context7 を呼ぶ」と指�
 | Terraform | provider・module は `terraform` Plugin | 言語・CLI は Context7 | Plugin はレジストリだけを扱う |
 | Slack API | `slack` Plugin の `slack-docs`・`slack-api` skill | `docs.slack.dev/llms.txt` | Slack の MCP はワークスペースのデータ用 |
 | Microsoft / Azure | `microsoft-docs` Plugin | | |
+| 1Password（開発者向け） | `1password-dev` MCP | | 使い方のヘルプ（support.1password.com）は入っていないので WebFetch で読む |
 
 ### 提供元の一次テキストが第一経路の技術
 
