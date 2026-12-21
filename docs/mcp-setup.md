@@ -3,6 +3,8 @@
 > この doc は、公式の説明は公式の日本語版に任せ、自分の判断・実測・運用だけを書く。公式: [MCP を使用して Claude Code をツールに接続する](https://code.claude.com/docs/ja/mcp) / [組織の MCP サーバーアクセスを制御する](https://code.claude.com/docs/ja/managed-mcp)
 >
 > 最終更新: 2026-12-13
+>
+> 技術ごとに、どの docs の MCP を入れて何を第一経路にしているかは [技術ごとの公式ドキュメントの参照経路](official-docs-routes.md) を参照。
 
 ## JSON 設定から `claude mcp add` への変換方法
 
