@@ -33,8 +33,8 @@ Context7 の MCP サーバーは「必ず最初に Context7 を呼ぶ」と指�
 
 | 技術 | 第一経路 | 次の経路 | 備考 |
 |---|---|---|---|
-| Claude API / Agent SDK | `claude-platform-docs` MCP（`platform.claude.com/docs/mcp`） | 組み込みの `claude-api` skill | 認証なし |
-| Claude Code | `claude-code-docs` MCP（`code.claude.com/docs/mcp`） | `code.claude.com/docs/en/<page>.md` | 認証なし |
+| Claude API / Managed Agents | `claude-platform-docs` MCP（`platform.claude.com/docs/mcp`） | 組み込みの `claude-api` skill | 認証なし |
+| Claude Code / Agent SDK | `claude-code-docs` MCP（`code.claude.com/docs/mcp`） | `code.claude.com/docs/en/<page>.md` | 認証なし。Agent SDK の docs はこちらにある（Claude Platform の MCP には無い） |
 | OpenAI API | `openai-docs` MCP（`developers.openai.com/mcp`） | `developers.openai.com/llms.txt` | 認証なし |
 | Gemini API | `gemini-api-docs` MCP | `aistudio.google.com/llms.txt` | |
 | Bun | `bun-docs` MCP（`bun.com/docs/mcp`） | `bun.com/llms.txt` | 認証なし |

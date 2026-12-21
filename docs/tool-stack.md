@@ -49,8 +49,8 @@ AI エージェントとの開発で採用している駆動開発の手法。**
 | MCP サーバー | 用途 |
 |-------------|------|
 | [Context7](https://github.com/upstash/context7) | ライブラリのドキュメントの横断検索。第三者の索引なので、提供元の MCP や llms.txt が無い技術で使う |
-| [Claude Platform Docs MCP](https://platform.claude.com/docs/mcp) | Claude API・Agent SDK の公式 docs の検索（認証なし。2026-12-21 追加） |
-| [Claude Code Docs MCP](https://code.claude.com/docs/mcp) | Claude Code の公式 docs の検索（認証なし。2026-12-21 追加） |
+| [Claude Platform Docs MCP](https://platform.claude.com/docs/mcp) | Claude API・Managed Agents の公式 docs の検索（認証なし。2026-12-21 追加） |
+| [Claude Code Docs MCP](https://code.claude.com/docs/mcp) | Claude Code・Agent SDK の公式 docs の検索（認証なし。2026-12-21 追加） |
 | [OpenAI Docs MCP](https://developers.openai.com/learn/docs-mcp) | OpenAI API の公式 docs と OpenAPI 仕様の参照（認証なし。2026-12-21 追加） |
 | Bun Docs MCP（`bun.com/docs/mcp`） | Bun の公式 docs の検索（認証なし。2026-12-21 追加） |
 | Docker Docs MCP（`ai-backend-service.docker.com/mcp`） | Docker の公式 docs の検索（認証なし。[docs.docker.com/llms.txt](https://docs.docker.com/llms.txt) で告知。2026-12-21 追加） |
